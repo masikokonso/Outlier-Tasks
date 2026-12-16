@@ -6,66 +6,42 @@
 <title>Paid AI Survey Kenya</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --green:#16a34a; --green-bg:#f0fdf4; --orange:#f97316;
-    --gray-100:#f3f4f6; --gray-200:#e5e7eb; --gray-400:#9ca3af;
-    --gray-600:#4b5563; --gray-800:#1f2937;
+  :root{
+    --green:#16a34a;--green-bg:#f0fdf4;--orange:#f97316;
+    --gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-400:#9ca3af;
+    --gray-600:#4b5563;--gray-800:#1f2937;
     --shadow:0 2px 16px rgba(0,0,0,0.08);
   }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
   body{font-family:'Plus Jakarta Sans',sans-serif;background:#f5f5f5;display:flex;justify-content:center;min-height:100vh;}
   .app{width:100%;max-width:430px;min-height:100vh;background:white;position:relative;overflow:hidden;}
 
-  /* PAGE SYSTEM */
+  /* ── PAGE SYSTEM ── */
   .page{display:none;min-height:100vh;flex-direction:column;}
   .page.active{display:flex;}
 
-  /* LOADER */
-  .loader-overlay{
-    position:fixed;inset:0;background:rgba(255,255,255,0.88);
-    display:none;align-items:center;justify-content:center;
-    z-index:9999;backdrop-filter:blur(2px);
-  }
+  /* ── LOADER ── */
+  .loader-overlay{position:fixed;inset:0;background:rgba(255,255,255,0.9);display:none;align-items:center;justify-content:center;z-index:9999;backdrop-filter:blur(3px);}
   .loader-overlay.show{display:flex;}
-  .spinner{
-    width:52px;height:52px;
-    border:4px solid var(--gray-200);
-    border-top-color:var(--green);
-    border-radius:50%;
-    animation:spin 0.75s linear infinite;
-  }
+  .spin-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;}
+  .spinner{width:52px;height:52px;border:4px solid var(--gray-200);border-top-color:var(--green);border-radius:50%;animation:spin .75s linear infinite;}
+  .spin-txt{font-size:13px;color:var(--gray-600);font-weight:600;}
   @keyframes spin{to{transform:rotate(360deg);}}
 
-  /* SHARED GREEN HEADER */
-  .green-header{
-    background:var(--green);padding:14px 16px;
-    display:flex;align-items:center;gap:10px;flex-shrink:0;
-  }
+  /* ── SHARED HEADER ── */
+  .green-header{background:var(--green);padding:14px 16px;display:flex;align-items:center;gap:10px;flex-shrink:0;}
   .green-header span{color:white;font-weight:700;font-size:16px;}
   .back-lnk{color:white;font-size:14px;font-weight:600;background:none;border:none;cursor:pointer;font-family:inherit;}
 
-  /* ===== LANDING ===== */
+  /* ── LANDING ── */
   #page-landing{background:var(--green-bg);}
   .landing-body{flex:1;padding:40px 24px 32px;display:flex;flex-direction:column;align-items:center;text-align:center;}
-  .big-check{
-    width:80px;height:80px;background:var(--green);border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    margin-bottom:28px;box-shadow:0 6px 24px rgba(22,163,74,0.35);
-  }
+  .big-check{width:80px;height:80px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:28px;box-shadow:0 6px 24px rgba(22,163,74,.35);}
   .big-check svg{width:44px;height:44px;stroke:white;fill:none;stroke-width:3;}
   .landing-body h1{font-size:28px;font-weight:800;color:var(--gray-800);line-height:1.2;margin-bottom:12px;}
-  .landing-body .hero-sub{font-size:14px;color:var(--gray-600);line-height:1.6;margin-bottom:32px;max-width:280px;}
-  .btn-green{
-    width:100%;padding:16px;background:var(--green);color:white;
-    border:none;border-radius:12px;font-size:15px;font-weight:700;
-    cursor:pointer;display:flex;align-items:center;justify-content:center;
-    margin-bottom:12px;font-family:inherit;
-  }
-  .btn-outline{
-    width:100%;padding:14px;background:transparent;color:var(--green);
-    border:2px solid var(--green);border-radius:12px;font-size:15px;font-weight:700;
-    cursor:pointer;font-family:inherit;margin-bottom:20px;
-  }
+  .hero-sub{font-size:14px;color:var(--gray-600);line-height:1.6;margin-bottom:32px;max-width:280px;}
+  .btn-green{width:100%;padding:16px;background:var(--green);color:white;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-family:inherit;}
+  .btn-outline{width:100%;padding:14px;background:transparent;color:var(--green);border:2px solid var(--green);border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;margin-bottom:20px;}
   .bonus-txt{font-size:13px;color:var(--gray-600);margin-bottom:40px;}
   .bonus-txt strong{color:var(--green);}
   .features{display:flex;flex-direction:column;gap:20px;width:100%;margin-bottom:32px;}
@@ -75,29 +51,16 @@
   .feature p{font-size:12px;color:var(--gray-600);}
   .land-footer{font-size:12px;color:var(--gray-400);padding:16px;text-align:center;border-top:1px solid var(--gray-200);}
 
-  /* ===== AUTH (Register / Login) ===== */
+  /* ── AUTH ── */
   #page-register,#page-login{background:var(--green-bg);}
   .auth-body{flex:1;padding:32px 24px;display:flex;flex-direction:column;align-items:center;overflow-y:auto;}
-  .med-check{
-    width:64px;height:64px;background:var(--green);border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    margin-bottom:20px;box-shadow:0 4px 20px rgba(22,163,74,0.3);
-  }
+  .med-check{width:64px;height:64px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:20px;box-shadow:0 4px 20px rgba(22,163,74,.3);}
   .med-check svg{width:36px;height:36px;stroke:white;fill:none;stroke-width:3;}
   .auth-body h1{font-size:26px;font-weight:800;color:var(--gray-800);margin-bottom:6px;}
   .auth-sub{font-size:14px;color:var(--gray-600);text-align:center;margin-bottom:28px;}
   .form-group{width:100%;margin-bottom:14px;position:relative;}
-  .form-group label{
-    position:absolute;top:-9px;left:14px;
-    background:var(--green-bg);padding:0 4px;
-    font-size:12px;color:var(--green);font-weight:600;
-  }
-  .f-input{
-    width:100%;padding:14px 14px 14px 42px;
-    border:1.5px solid var(--gray-200);border-radius:12px;
-    font-size:14px;font-family:inherit;background:white;
-    color:var(--gray-800);outline:none;transition:border-color 0.15s;
-  }
+  .form-group label{position:absolute;top:-9px;left:14px;background:var(--green-bg);padding:0 4px;font-size:12px;color:var(--green);font-weight:600;}
+  .f-input{width:100%;padding:14px 14px 14px 42px;border:1.5px solid var(--gray-200);border-radius:12px;font-size:14px;font-family:inherit;background:white;color:var(--gray-800);outline:none;transition:border-color .15s;}
   .f-input:focus{border-color:var(--green);}
   .f-input.no-icon{padding-left:14px;}
   .inp-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--gray-400);}
@@ -105,143 +68,89 @@
   .eye-btn{position:absolute;right:13px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--gray-400);padding:4px;}
   .eye-btn svg{width:18px;height:18px;}
   .err{font-size:12px;color:#ef4444;margin-top:4px;display:none;}
-  .btn-full{
-    width:100%;padding:16px;background:var(--green);color:white;
-    border:none;border-radius:12px;font-size:15px;font-weight:700;
-    cursor:pointer;font-family:inherit;margin-top:8px;margin-bottom:16px;
-  }
+  .btn-full{width:100%;padding:16px;background:var(--green);color:white;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:8px;margin-bottom:16px;}
   .auth-footer{font-size:14px;color:var(--gray-600);}
   .auth-footer a{color:var(--green);font-weight:600;cursor:pointer;}
 
-  /* ===== ONBOARDING ===== */
+  /* ── ONBOARDING ── */
   #page-onboarding{background:#f8fafc;}
   .onboard-scroll{flex:1;overflow-y:auto;padding:16px 16px 120px;display:flex;flex-direction:column;gap:16px;}
-
-  .wbonus-card{
-    background:var(--green);border-radius:16px;padding:20px;
-    display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
-  }
+  .wbonus-card{background:var(--green);border-radius:16px;padding:20px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
   .wbc-left{flex:1;}
   .wbc-left h2{font-size:26px;font-weight:800;color:white;line-height:1.2;margin-bottom:6px;}
-  .wbc-left p{font-size:14px;color:rgba(255,255,255,0.88);line-height:1.4;margin-bottom:14px;}
+  .wbc-left p{font-size:14px;color:rgba(255,255,255,.88);line-height:1.4;margin-bottom:14px;}
   .prog-labels{display:flex;justify-content:space-between;margin-bottom:6px;}
-  .prog-labels span{font-size:12px;color:rgba(255,255,255,0.85);font-weight:600;}
-  .prog-bar{height:7px;background:rgba(255,255,255,0.25);border-radius:10px;overflow:hidden;}
-  .prog-fill{height:100%;background:white;border-radius:10px;transition:width 0.4s ease;}
-  .wbc-amount{
-    background:white;border-radius:14px;padding:14px 16px;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    flex-shrink:0;min-width:80px;
-  }
+  .prog-labels span{font-size:12px;color:rgba(255,255,255,.85);font-weight:600;}
+  .prog-bar{height:7px;background:rgba(255,255,255,.25);border-radius:10px;overflow:hidden;}
+  .prog-fill{height:100%;background:white;border-radius:10px;transition:width .4s ease;}
+  .wbc-amount{background:white;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;min-width:80px;}
   .wbc-amount .an{font-size:24px;font-weight:800;color:var(--green);line-height:1;}
   .wbc-amount .au{font-size:13px;font-weight:700;color:var(--green);}
-
   .q-card{background:white;border-radius:16px;padding:20px;box-shadow:var(--shadow);}
   .q-head{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
-  .q-num{
-    width:36px;height:36px;background:var(--green);border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    color:white;font-size:15px;font-weight:800;flex-shrink:0;
-  }
+  .q-num{width:36px;height:36px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:15px;font-weight:800;flex-shrink:0;}
   .q-req{background:#fee2e2;color:#dc2626;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;}
   .q-text{font-size:18px;font-weight:700;color:var(--gray-800);margin-bottom:14px;line-height:1.3;}
   .q-opts{display:flex;flex-direction:column;gap:10px;}
-  .q-opt{
-    display:flex;align-items:center;gap:12px;
-    border:1.5px solid var(--gray-200);border-radius:12px;padding:14px;
-    cursor:pointer;transition:all 0.15s;background:white;
-  }
+  .q-opt{display:flex;align-items:center;gap:12px;border:1.5px solid var(--gray-200);border-radius:12px;padding:14px;cursor:pointer;transition:all .15s;background:white;}
   .q-opt:hover{border-color:var(--green);background:var(--green-bg);}
   .q-opt.sel{border-color:var(--green);background:var(--green-bg);}
-  .radio-ring{
-    width:22px;height:22px;border:2px solid #d1d5db;
-    border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;
-  }
+  .radio-ring{width:22px;height:22px;border:2px solid #d1d5db;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s;}
   .q-opt.sel .radio-ring{border-color:var(--green);background:var(--green);}
   .radio-dot{width:8px;height:8px;background:white;border-radius:50%;display:none;}
   .q-opt.sel .radio-dot{display:block;}
   .q-opt span{font-size:14px;font-weight:500;color:var(--gray-800);}
-
-  .onboard-nav{
-    position:fixed;bottom:0;left:50%;transform:translateX(-50%);
-    width:100%;max-width:430px;background:white;
-    border-top:1px solid var(--gray-200);padding:14px 16px;
-    display:flex;gap:12px;z-index:200;
-  }
-  .nav-back-btn{
-    flex:1;padding:14px;background:var(--gray-100);color:var(--gray-600);
-    border:none;border-radius:12px;font-size:15px;font-weight:700;
-    cursor:pointer;font-family:inherit;
-  }
-  .nav-next-btn{
-    flex:2;padding:14px;background:var(--green);color:white;
-    border:none;border-radius:12px;font-size:15px;font-weight:700;
-    cursor:pointer;font-family:inherit;transition:background 0.15s;
-  }
+  .onboard-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:white;border-top:1px solid var(--gray-200);padding:14px 16px;display:flex;gap:12px;z-index:200;}
+  .nav-back-btn{flex:1;padding:14px;background:var(--gray-100);color:var(--gray-600);border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;}
+  .nav-next-btn{flex:2;padding:14px;background:var(--green);color:white;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .15s;}
   .nav-next-btn:disabled{background:#d1d5db;cursor:not-allowed;}
 
-  /* ===== DASHBOARD ===== */
+  /* ── DASHBOARD ── */
   #page-dashboard{background:var(--gray-100);}
-  .top-bar{
-    background:var(--green);display:flex;align-items:center;
-    justify-content:space-between;padding:14px 16px;
-    position:sticky;top:0;z-index:100;flex-shrink:0;
-  }
+  .top-bar{background:var(--green);display:flex;align-items:center;justify-content:space-between;padding:14px 16px;position:sticky;top:0;z-index:100;flex-shrink:0;}
   .tbl{display:flex;align-items:center;gap:8px;}
-  .check-icon{
-    width:32px;height:32px;background:white;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-  }
+  .check-icon{width:32px;height:32px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;}
   .check-icon svg{width:18px;height:18px;stroke:#16a34a;fill:none;stroke-width:3;}
   .tbl span{font-weight:700;font-size:16px;color:white;}
   .tb-icons{display:flex;gap:16px;}
   .tb-icons button{background:none;border:none;cursor:pointer;padding:4px;}
   .tb-icons svg{width:22px;height:22px;stroke:white;fill:none;stroke-width:2;}
-
   .dash-scroll{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:12px;padding-bottom:90px;}
 
-  .act-banner{
-    background:var(--orange);border-radius:14px;padding:16px;
-    display:flex;align-items:center;justify-content:space-between;
-    cursor:pointer;box-shadow:0 3px 16px rgba(249,115,22,0.3);
-  }
+  /* Activate banner */
+  .act-banner{background:var(--orange);border-radius:14px;padding:16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;box-shadow:0 3px 16px rgba(249,115,22,.3);}
   .act-left{display:flex;align-items:center;gap:12px;}
-  .lock-wrap{
-    background:rgba(255,255,255,0.25);border-radius:8px;padding:8px;
-    display:flex;align-items:center;justify-content:center;
-  }
+  .lock-wrap{background:rgba(255,255,255,.25);border-radius:8px;padding:8px;display:flex;align-items:center;justify-content:center;}
   .lock-wrap svg{width:24px;height:24px;stroke:white;fill:none;stroke-width:2;}
   .act-banner h3{color:white;font-size:15px;font-weight:800;}
-  .act-banner p{color:rgba(255,255,255,0.85);font-size:12px;margin-top:2px;}
+  .act-banner p{color:rgba(255,255,255,.85);font-size:12px;margin-top:2px;}
+  /* Hide activate banner after activation */
+  .act-banner.hidden{display:none;}
 
-  .greet-card{
-    background:white;border-radius:14px;padding:16px;
-    display:flex;align-items:center;gap:14px;box-shadow:var(--shadow);
-  }
-  .greet-emoji{
-    width:48px;height:48px;background:#fef9c3;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;
-  }
+  /* Greeting */
+  .greet-card{background:white;border-radius:14px;padding:16px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow);}
+  .greet-emoji{width:48px;height:48px;background:#fef9c3;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
   .greet-card h2{font-size:18px;font-weight:800;color:var(--gray-800);}
   .greet-card p{font-size:13px;color:var(--gray-600);margin-top:2px;line-height:1.4;}
 
-  .bal-card{background:var(--green);border-radius:14px;padding:20px;box-shadow:0 4px 20px rgba(22,163,74,0.3);}
-  .bal-lbl{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.85);font-size:13px;font-weight:600;margin-bottom:8px;}
+  /* Balance */
+  .bal-card{background:var(--green);border-radius:14px;padding:20px;box-shadow:0 4px 20px rgba(22,163,74,.3);}
+  .bal-lbl{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.85);font-size:13px;font-weight:600;margin-bottom:8px;}
   .bal-amt{font-size:36px;font-weight:800;color:white;margin-bottom:16px;}
   .bal-btns{display:flex;gap:10px;}
   .bb{flex:1;padding:10px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;border:none;}
   .bb.w{background:white;color:var(--green);}
-  .bb.e{background:rgba(255,255,255,0.2);color:white;border:1.5px solid rgba(255,255,255,0.5);}
+  .bb.e{background:rgba(255,255,255,.2);color:white;border:1.5px solid rgba(255,255,255,.5);}
 
-  /* Ticker */
+  /* Live ticker */
   .live-ticker{background:white;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);}
   .ticker-hd{background:#fee2e2;padding:8px 14px;display:flex;align-items:center;gap:8px;}
   .live-dot{width:8px;height:8px;background:#ef4444;border-radius:50%;animation:pulse 1.2s infinite;}
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
-  .ticker-hd .th-lbl{font-size:12px;font-weight:700;color:#dc2626;}
-  .ticker-hd .inst-badge{margin-left:auto;background:#dcfce7;color:var(--green);font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  .th-lbl{font-size:12px;font-weight:700;color:#dc2626;}
+  .inst-badge{margin-left:auto;background:#dcfce7;color:var(--green);font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;}
   .ticker-body{overflow:hidden;position:relative;height:80px;}
-  .ticker-wrap{position:absolute;width:100%;transition:transform 0.5s ease;}
+  .ticker-wrap{position:absolute;width:100%;transition:transform .5s ease;}
   .t-item{padding:12px 14px;display:flex;align-items:center;gap:10px;height:80px;}
   .t-chk{color:var(--green);font-size:20px;flex-shrink:0;}
   .t-inf{flex:1;}
@@ -251,14 +160,16 @@
   .t-pd{background:#dcfce7;color:var(--green);font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;}
   .ticker-ft{font-size:11px;color:var(--green);font-weight:600;padding:0 14px 10px;}
 
-  /* Surveys */
+  /* Survey cards */
   .surv-hd{display:flex;align-items:center;justify-content:space-between;padding:0 2px 4px;}
   .surv-hd h3{font-size:15px;font-weight:800;color:var(--gray-800);}
   .surv-hd span{font-size:12px;color:var(--green);font-weight:600;}
   .surv-grid{display:flex;flex-direction:column;gap:10px;}
+
+  /* Locked card */
   .surv-card{background:white;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;}
   .surv-banner{height:62px;position:relative;overflow:hidden;display:flex;align-items:center;padding:0 14px;gap:12px;}
-  .surv-banner::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,0.38);backdrop-filter:blur(1.5px);}
+  .surv-banner::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.38);backdrop-filter:blur(1.5px);}
   .sb-em{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;position:relative;z-index:1;filter:blur(1.5px);}
   .sb-in{flex:1;position:relative;z-index:1;filter:blur(1.5px);}
   .sb-in .sbt{font-size:13px;font-weight:700;color:var(--gray-800);}
@@ -272,18 +183,20 @@
   .sl-t{font-size:13px;font-weight:700;color:var(--gray-800);}
   .sl-s{font-size:11px;color:var(--gray-600);margin-top:1px;line-height:1.4;}
 
+  /* Unlocked card */
+  .surv-card.unlocked .surv-banner::after{display:none;}
+  .surv-card.unlocked .sb-em{filter:none;}
+  .surv-card.unlocked .sb-in{filter:none;}
+  .surv-card.unlocked .sb-rw{filter:none;}
+  .surv-card.unlocked .surv-lock{display:none;}
+  .surv-card.unlocked .surv-action{display:flex;}
+  .surv-action{display:none;border-top:1px solid var(--gray-100);padding:10px 14px;align-items:center;justify-content:space-between;background:white;}
+  .surv-action span{font-size:12px;color:var(--gray-600);}
+  .start-btn{background:var(--green);color:white;border:none;border-radius:20px;padding:6px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;}
+
   /* Bottom nav */
-  .bot-nav{
-    position:fixed;bottom:0;left:50%;transform:translateX(-50%);
-    width:100%;max-width:430px;background:white;
-    border-top:1px solid var(--gray-200);display:flex;z-index:200;
-    box-shadow:0 -4px 16px rgba(0,0,0,0.06);
-  }
-  .ni{
-    flex:1;display:flex;flex-direction:column;align-items:center;
-    padding:8px 0 10px;cursor:pointer;border:none;background:none;
-    font-family:inherit;gap:3px;position:relative;
-  }
+  .bot-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:white;border-top:1px solid var(--gray-200);display:flex;z-index:200;box-shadow:0 -4px 16px rgba(0,0,0,.06);}
+  .ni{flex:1;display:flex;flex-direction:column;align-items:center;padding:8px 0 10px;cursor:pointer;border:none;background:none;font-family:inherit;gap:3px;position:relative;}
   .ni svg{width:22px;height:22px;stroke:var(--gray-400);fill:none;stroke-width:2;}
   .ni span{font-size:11px;font-weight:600;color:var(--gray-400);}
   .ni.active span{color:var(--green);}
@@ -291,41 +204,197 @@
   .nav-bar{position:absolute;bottom:0;left:25%;right:25%;height:3px;background:var(--green);border-radius:2px 2px 0 0;}
 
   /* Loan popup */
-  .loan-pop{
-    position:fixed;bottom:80px;left:50%;transform:translateX(-50%);
-    width:calc(100% - 24px);max-width:406px;
-    background:var(--orange);border-radius:16px;padding:16px 18px;
-    z-index:300;box-shadow:0 8px 32px rgba(249,115,22,0.4);
-    display:flex;flex-direction:column;gap:10px;animation:slideUp 0.3s ease;
-  }
+  .loan-pop{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:406px;background:var(--orange);border-radius:16px;padding:16px 18px;z-index:300;box-shadow:0 8px 32px rgba(249,115,22,.4);display:flex;flex-direction:column;gap:10px;animation:slideUp .3s ease;}
   @keyframes slideUp{from{transform:translateX(-50%) translateY(20px);opacity:0}to{transform:translateX(-50%) translateY(0);opacity:1}}
   .loan-hd{display:flex;align-items:flex-start;justify-content:space-between;}
   .loan-pop h3{font-size:16px;font-weight:800;color:white;}
-  .loan-pop p{font-size:13px;color:rgba(255,255,255,0.9);margin-top:4px;line-height:1.4;}
-  .loan-x{background:none;border:none;color:rgba(255,255,255,0.8);font-size:20px;cursor:pointer;padding:0;margin-left:8px;flex-shrink:0;}
+  .loan-pop p{font-size:13px;color:rgba(255,255,255,.9);margin-top:4px;line-height:1.4;}
+  .loan-x{background:none;border:none;color:rgba(255,255,255,.8);font-size:20px;cursor:pointer;padding:0;margin-left:8px;flex-shrink:0;}
   .loan-apply{background:white;color:var(--orange);border:none;border-radius:10px;padding:12px;width:100%;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;}
+
+  /* ── ACTIVATION POPUP ── */
+  .modal-backdrop{
+    position:fixed;inset:0;background:rgba(0,0,0,.55);
+    z-index:1000;display:none;align-items:flex-end;justify-content:center;
+    padding-bottom:0;
+  }
+  .modal-backdrop.show{display:flex;}
+  .act-modal{
+    background:white;border-radius:24px 24px 0 0;
+    width:100%;max-width:430px;padding:24px 20px 36px;
+    animation:slideUp .3s ease;
+  }
+  .act-modal-handle{width:40px;height:4px;background:var(--gray-200);border-radius:2px;margin:0 auto 20px;}
+  .act-modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+  .act-modal-header h2{font-size:20px;font-weight:800;color:var(--gray-800);}
+  .act-close{background:var(--gray-100);border:none;border-radius:50%;width:32px;height:32px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--gray-600);}
+
+  .act-amount-badge{
+    background:var(--green-bg);border:2px solid var(--green);border-radius:16px;
+    padding:16px;text-align:center;margin-bottom:20px;
+  }
+  .act-amount-badge .amt-big{font-size:32px;font-weight:800;color:var(--green);}
+  .act-amount-badge .amt-label{font-size:13px;color:var(--gray-600);margin-top:4px;}
+
+  .act-reason{
+    background:var(--gray-100);border-radius:12px;padding:14px;
+    margin-bottom:20px;display:flex;align-items:flex-start;gap:10px;
+  }
+  .act-reason-icon{font-size:20px;flex-shrink:0;margin-top:1px;}
+  .act-reason-text .art{font-size:13px;font-weight:700;color:var(--gray-800);}
+  .act-reason-text .ars{font-size:12px;color:var(--gray-600);margin-top:3px;line-height:1.4;}
+
+  .act-phone-group{margin-bottom:20px;}
+  .act-phone-group label{display:block;font-size:13px;font-weight:700;color:var(--gray-800);margin-bottom:8px;}
+  .act-phone-row{display:flex;gap:8px;}
+  .phone-prefix{background:var(--gray-100);border:1.5px solid var(--gray-200);border-radius:10px;padding:12px 14px;font-size:14px;font-weight:700;color:var(--gray-800);flex-shrink:0;}
+  .act-phone-input{flex:1;padding:12px 14px;border:1.5px solid var(--gray-200);border-radius:10px;font-size:14px;font-family:inherit;color:var(--gray-800);outline:none;}
+  .act-phone-input:focus{border-color:var(--green);}
+
+  .act-benefits{margin-bottom:24px;}
+  .act-benefits .ab-title{font-size:13px;font-weight:700;color:var(--gray-800);margin-bottom:10px;}
+  .benefit-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+  .benefit-row .bchk{width:20px;height:20px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .benefit-row .bchk svg{width:11px;height:11px;stroke:white;fill:none;stroke-width:3;}
+  .benefit-row span{font-size:13px;color:var(--gray-600);}
+
+  .pay-btn{
+    width:100%;padding:16px;background:var(--green);color:white;
+    border:none;border-radius:14px;font-size:16px;font-weight:800;
+    cursor:pointer;font-family:inherit;display:flex;align-items:center;
+    justify-content:center;gap:8px;
+  }
+  .pay-btn:disabled{background:#d1d5db;cursor:not-allowed;}
+  .pay-btn .mpesa-badge{background:rgba(255,255,255,.2);padding:3px 8px;border-radius:6px;font-size:12px;}
+
+  /* Manual verify section */
+  .already-paid-wrap{margin-top:16px;}
+  .already-paid-toggle{
+    width:100%;padding:12px 16px;
+    background:var(--gray-100);border:1.5px solid var(--gray-200);
+    border-radius:12px;font-size:14px;font-weight:700;
+    color:var(--gray-600);cursor:pointer;font-family:inherit;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .already-paid-toggle .apt-left{display:flex;align-items:center;gap:8px;}
+  .apt-arrow{font-size:12px;transition:transform .2s;}
+  .apt-arrow.open{transform:rotate(180deg);}
+  .manual-verify-box{
+    display:none;margin-top:10px;
+    background:#f8fafc;border:1.5px solid var(--gray-200);
+    border-radius:12px;padding:14px;
+  }
+  .manual-verify-box.show{display:block;}
+  .mv-steps{font-size:12px;color:var(--gray-600);line-height:1.8;margin-bottom:12px;}
+  .mv-steps span{display:block;}
+  .mv-amount-hint{
+    background:var(--green-bg);border:1px solid var(--green);
+    border-radius:8px;padding:8px 12px;margin-bottom:12px;
+    font-size:12px;font-weight:700;color:var(--green);text-align:center;
+  }
+  .mv-textarea{
+    width:100%;min-height:100px;padding:12px;
+    border:1.5px solid var(--gray-200);border-radius:10px;
+    font-size:13px;font-family:inherit;color:var(--gray-800);
+    background:white;outline:none;resize:vertical;line-height:1.5;
+    transition:border-color .15s;
+  }
+  .mv-textarea:focus{border-color:var(--green);}
+  .mv-textarea::placeholder{color:var(--gray-400);}
+  .mv-verify-btn{
+    width:100%;margin-top:10px;padding:13px;
+    background:#3b82f6;color:white;border:none;
+    border-radius:10px;font-size:14px;font-weight:700;
+    cursor:pointer;font-family:inherit;
+  }
+  .mv-err{font-size:12px;color:#ef4444;margin-top:6px;display:none;text-align:center;}
+  .pay-status{margin-top:14px;padding:14px;border-radius:12px;text-align:center;display:none;}
+  .pay-status.waiting{background:#fff7ed;display:block;}
+  .pay-status.success{background:#dcfce7;display:block;}
+  .pay-status.failed{background:#fee2e2;display:block;}
+  .pay-status p{font-size:13px;font-weight:600;}
+  .pay-status.waiting p{color:#c2410c;}
+  .pay-status.success p{color:#15803d;}
+  .pay-status.failed p{color:#dc2626;}
+  .pay-status-spinner{width:20px;height:20px;border:2px solid #fed7aa;border-top-color:var(--orange);border-radius:50%;animation:spin .7s linear infinite;display:inline-block;margin-right:6px;vertical-align:middle;}
 </style>
 </head>
 <body>
+
 <div class="app">
 
-  <!-- LOADER OVERLAY -->
-  <div class="loader-overlay" id="loader"><div class="spinner"></div></div>
+  <!-- LOADER -->
+  <div class="loader-overlay" id="loader">
+    <div class="spin-wrap">
+      <div class="spinner"></div>
+      <span class="spin-txt" id="loadTxt">Loading...</span>
+    </div>
+  </div>
 
+  <!-- ACTIVATION PAYMENT MODAL -->
+  <div class="modal-backdrop" id="actModal">
+    <div class="act-modal">
+      <div class="act-modal-handle"></div>
+      <div class="act-modal-header">
+        <h2>Activate Your Account</h2>
+        <button class="act-close" onclick="closeActModal()">✕</button>
+      </div>
+
+      <div class="act-amount-badge">
+        <div class="amt-big">KSh 100</div>
+        <div class="amt-label">Test activation amount</div>
+      </div>
+
+      <div class="act-reason">
+        <div class="act-reason-icon">🔓</div>
+        <div class="act-reason-text">
+          <div class="art">Account Activation — Unlock All Surveys</div>
+          <div class="ars">Test account activation without a charge.</div>
+        </div>
+      </div>
+
+      <div class="act-phone-group">
+        <label>M-Pesa Phone Number</label>
+        <div class="act-phone-row">
+          <div class="phone-prefix">🇰🇪 +254</div>
+          <input class="act-phone-input" id="actPhone" type="tel" placeholder="7XXXXXXXX" maxlength="9">
+        </div>
+      </div>
+
+      <div class="act-benefits">
+        <div class="ab-title">What you unlock:</div>
+        <div class="benefit-row"><div class="bchk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><span>Access to all 25 surveys</span></div>
+        <div class="benefit-row"><div class="bchk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><span>Withdrawal interface preview</span></div>
+        <div class="benefit-row"><div class="bchk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><span>Access to the survey dashboard</span></div>
+        <div class="benefit-row"><div class="bchk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><span>New survey opportunities</span></div>
+      </div>
+
+      <button class="pay-btn" id="payBtn" onclick="activateTestAccount()">
+        Activate Now <span class="mpesa-badge">M-Pesa</span>
+      </button>
+
+      <div class="pay-status" id="payStatus"></div>
+
+      <p style="font-size:12px;color:#64748b;margin-top:12px">No payment is collected in this test. Rewards are simulated and withdrawals are unavailable.</p>
+    </div>
+  </div>
+
+<div class="modal-backdrop" id="wdModal"><div class="act-modal"><div class="act-modal-handle"></div><div class="act-modal-header"><h2>Withdraw to M-Pesa</h2><button class="act-close" onclick="closeWithdrawModal()">✕</button></div><div class="act-amount-badge"><div class="amt-big" id="wdBalance">0 KSh</div><div class="amt-label">Demo available balance</div></div><div class="act-phone-group"><label>M-Pesa phone number</label><input class="act-phone-input" id="wdPhone" type="tel" style="width:100%"></div><div class="act-phone-group"><label>Withdrawal amount (KES)</label><input class="act-phone-input" id="wdAmount" type="number" min="100" max="1000" step="1" placeholder="Minimum KES 100" style="width:100%"></div><p style="font-size:12px;color:#64748b;margin:12px 0">Minimum withdrawal: KES 100. Maximum: KES 1,000. Preview only — no funds will be sent or deducted.</p><button class="pay-btn" onclick="previewWithdrawal()">Withdraw Now <span class="mpesa-badge">M-Pesa</span></button></div></div><div id="wdToast" role="status" style="display:none;position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#17233b;color:white;padding:13px 18px;border-radius:12px;z-index:99999;text-align:center;width:max-content;max-width:90%;font-size:14px"></div>
+<div class="modal-backdrop" id="premiumModal"><div class="act-modal"><div class="act-modal-handle"></div><div class="act-modal-header"><h2>Upgrade to Premium</h2><button class="act-close" onclick="closePremium()">✕</button></div><div class="act-amount-badge"><div class="amt-big">KSh 100</div><div class="amt-label">Test upgrade amount</div></div><p style="margin-bottom:18px;font-size:14px">Preview the Premium account and withdrawal interface. No payment is collected and no funds can be withdrawn.</p><button class="pay-btn" onclick="upgradeTest()">Test Premium Upgrade</button></div></div>
   <!-- ===== LANDING ===== -->
   <div class="page active" id="page-landing">
     <div class="green-header"><span>Paid AI Survey</span></div>
     <div class="landing-body">
       <div class="big-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
-      <h1>Earn Real Money<br>with Surveys</h1>
-      <p class="hero-sub">Complete short surveys and get paid instantly via M-Pesa. Join thousands already earning in Kenya!</p>
+      <h1>Share Your Opinion<br>with Surveys</h1>
+      <p class="hero-sub">Complete short surveys and share your feedback on products and services in Kenya.</p>
       <button class="btn-green" onclick="go('register')">Get Started – It's Free &nbsp;→</button>
       <button class="btn-outline" onclick="go('login')">Already have an account? Sign In</button>
-      <p class="bonus-txt">Get up to <strong>1,000 KSh</strong> welcome bonus after your first survey</p>
+      <p class="bonus-txt">Get started with a short welcome questionnaire</p>
       <div class="features">
-        <div class="feature"><div class="feat-icon">💰</div><h3>Instant Payments</h3><p>Withdraw earnings directly to M-Pesa</p></div>
+        <div class="feature"><div class="feat-icon">💰</div><h3>Share Feedback</h3><p>Give your opinion on everyday products and services</p></div>
         <div class="feature"><div class="feat-icon">📱</div><h3>Short Surveys</h3><p>5–15 minutes each, available daily</p></div>
-        <div class="feature"><div class="feat-icon">🔒</div><h3>Secure &amp; Private</h3><p>Your data is protected</p></div>
+        <div class="feature"><div class="feat-icon">🔒</div><h3>Easy to Use</h3><p>Answer questions from your phone</p></div>
       </div>
     </div>
     <div class="land-footer">© 2026 Paid AI Survey Kenya • All rights reserved</div>
@@ -337,8 +406,7 @@
     <div class="auth-body">
       <div class="med-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
       <h1>Create Account</h1>
-      <p class="auth-sub">Join thousands earning real money with surveys</p>
-
+      <p class="auth-sub">Create an account to access surveys</p>
       <div class="form-group">
         <label>Full Name</label>
         <span class="inp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
@@ -381,7 +449,7 @@
     <div class="auth-body">
       <div class="med-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
       <h1>Sign In</h1>
-      <p class="auth-sub">Welcome back! Sign in to continue earning</p>
+      <p class="auth-sub">Welcome back! Sign in to continue</p>
       <div class="form-group">
         <span class="inp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
         <input class="f-input" id="lEmail" type="email" placeholder="Email Address">
@@ -441,7 +509,8 @@
     </div>
 
     <div class="dash-scroll">
-      <div class="act-banner">
+      <div style="background:#fff3cd;color:#664d03;padding:9px 12px;border-radius:10px;font-size:12px">Test mode: simulated rewards; no real charges or withdrawals.</div>
+      <div class="act-banner" id="actBanner" onclick="openActModal()">
         <div class="act-left">
           <div class="lock-wrap"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
           <div>
@@ -461,10 +530,10 @@
       </div>
 
       <div class="bal-card">
-        <div class="bal-lbl"><span>💰</span> Available Balance</div>
+        <div class="bal-lbl"><span>💰</span> Demo Available Balance</div>
         <div class="bal-amt" id="dBal">0 KSh</div>
         <div class="bal-btns">
-          <button class="bb w">Withdraw</button>
+          <button class="bb w" onclick="openWithdrawModal()">Withdraw</button>
           <button class="bb e">Earn More</button>
         </div>
       </div>
@@ -472,13 +541,13 @@
       <div class="live-ticker">
         <div class="ticker-hd">
           <div class="live-dot"></div>
-          <span class="th-lbl">LIVE Recent Withdrawals</span>
+          <span class="th-lbl">Demo Recent Withdrawals</span>
           <span class="inst-badge">Instant</span>
         </div>
         <div class="ticker-body">
           <div class="ticker-wrap" id="tickerWrap"></div>
         </div>
-        <div class="ticker-ft" id="tickerFt">✨ Another satisfied member earned!</div>
+        <div class="ticker-ft" id="tickerFt">✨ Example transaction only</div>
       </div>
 
       <div class="surv-hd">
@@ -491,8 +560,7 @@
     <div class="bot-nav">
       <button class="ni active" onclick="setNav(this)">
         <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        <span>Home</span>
-        <div class="nav-bar"></div>
+        <span>Home</span><div class="nav-bar"></div>
       </button>
       <button class="ni" onclick="setNav(this)">
         <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
@@ -510,36 +578,100 @@
 
     <div class="loan-pop" id="loanPop" style="display:none;">
       <div class="loan-hd">
-        <div>
-          <h3>Need cash fast?</h3>
-          <p>Apply for a quick AI Survey Loan Now • Instant approval</p>
-        </div>
+        <div><h3>Need cash fast?</h3><p>Apply for a quick AI Survey Loan Now • Instant approval</p></div>
         <button class="loan-x" onclick="closeLoan()">✕</button>
       </div>
-      <button class="loan-apply">Apply Loan</button>
+      <button class="loan-apply" onclick="window.location.href='https://play.google.com/store/apps/details?id=com.helakash.chapchap'">Apply Loan</button>
     </div>
   </div>
 
-</div>
+</div><!-- .app -->
 
+<script src="survey-completion.js"></script>
 <script>
-/* ── STATE ── */
-let user = null;        // { name, email, phone }
-let qStep = 0;
-let qAnswers = {};
-let bonusEarned = false;
-let tickerTimer = null;
+/* ═══════════════════════════════════════════════
+   PAYHERO CONFIG
+═══════════════════════════════════════════════ */
+const PAYHERO = {
+  backendUrl: 'https://payhero-callback-setup.onrender.com',
+  amount: 100
+};
+// Developer configuration: use a payment-only credential, never a wallet administration key.
+const PAYMENT_API_KEY = '';
+let paymentBusy = false;
 
-/* ── QUESTIONS ── */
+
+/* ═══════════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════════ */
+let user        = null;
+let qStep       = 0;
+let qAnswers    = {};
+let bonusEarned = false;
+let activated   = false;
+let tickerTimer = null;
+let pollTimer   = null;
+
+/* ═══════════════════════════════════════════════
+   ONBOARDING QUESTIONS
+═══════════════════════════════════════════════ */
 const Qs = [
-  { q:'What is your age group?',        opts:['18–24 years','25–34 years','35–44 years','45–54 years','55+ years'] },
-  { q:'What is your gender?',           opts:['Male','Female','Prefer not to say'] },
-  { q:'Which county are you from?',     opts:['Nairobi','Mombasa','Kisumu','Nakuru','Other'] },
-  { q:'What is your employment status?',opts:['Employed (full-time)','Employed (part-time)','Self-employed','Student','Unemployed'] },
-  { q:'What is your monthly income range?', opts:['Below KSh 10,000','KSh 10,000 – 30,000','KSh 30,000 – 60,000','Above KSh 60,000'] }
+  {
+    q:'What is your age group?',
+    opts:['18–24 years','25–34 years','35–44 years','45–54 years','55+ years']
+  },
+  {
+    q:'What is your gender?',
+    opts:['Male','Female','Prefer not to say']
+  },
+  {
+    q:'How do you primarily access the internet?',
+    opts:['Smartphone only','Laptop / Desktop','Both phone & laptop','Tablet','Smart TV']
+  },
+  {
+    q:'What is your employment status?',
+    opts:['Employed (full-time)','Employed (part-time)','Self-employed','Student','Unemployed']
+  },
+  {
+    q:'What is your monthly income range?',
+    opts:['Below KSh 10,000','KSh 10,000 – 30,000','KSh 30,000 – 60,000','Above KSh 60,000']
+  }
 ];
 
-/* ── WITHDRAWALS ── */
+/* ═══════════════════════════════════════════════
+   SURVEYS — real names, attractive card style
+═══════════════════════════════════════════════ */
+const SV = [
+  {e:'📊',bg:'#dbeafe', t:'INFOTRACK',          s:'Data & research survey',         r:'Ksh 95', d:'8 min',  url:'infotrack.html'},
+  {e:'📰',bg:'#ede9fe', t:'Nation Media',        s:'Media consumption habits',       r:'Ksh 77', d:'7 min',  url:'nationmedia.html'},
+  {e:'💻',bg:'#fce7f3', t:'Tech Gadgets',        s:'Technology preferences survey',  r:'Ksh 81', d:'6 min',  url:'techgadgets.html'},
+  {e:'🏠',bg:'#dcfce7', t:'Home Appliances',     s:'Household appliances usage',     r:'Ksh 65', d:'5 min',  url:'homeappliances.html'},
+  {e:'🍕',bg:'#fef9c3', t:'Glovo',               s:'Food delivery experience',       r:'Ksh 68', d:'5 min',  url:'glovofooddelivery.html'},
+  {e:'📡',bg:'#fee2e2', t:'Safaricom LLC',        s:'Telecom services feedback',      r:'Ksh 72', d:'6 min',  url:'safaricom.html'},
+  {e:'🏦',bg:'#ffedd5', t:'Absa Bank',           s:'Banking experience survey',      r:'Ksh 84', d:'8 min',  url:'absabank.html'},
+  {e:'📶',bg:'#e0f2fe', t:'Airtel LLC',           s:'Mobile network survey',          r:'Ksh 62', d:'5 min',  url:'airtel.html'},
+  {e:'🍗',bg:'#f0fdf4', t:'Chicken Inn',          s:'Fast food dining survey',        r:'Ksh 42', d:'4 min',  url:'chickeninn.html'},
+  {e:'🤝',bg:'#faf5ff', t:'Cooperative Bank',    s:'Co-op banking feedback',         r:'Ksh 75', d:'7 min',  url:'cooperative.html'},
+  {e:'⚡',bg:'#fff7ed', t:'Electronics',          s:'Consumer electronics survey',    r:'Ksh 60', d:'5 min',  url:'electronics.html'},
+  {e:'🏦',bg:'#f0f9ff', t:'Equity Bank',         s:'Financial services survey',      r:'Ksh 67', d:'6 min',  url:'equity.html'},
+  {e:'🏦',bg:'#fdf2f8', t:'Family Bank',         s:'Community banking survey',       r:'Ksh 57', d:'5 min',  url:'familybank.html'},
+  {e:'⛽',bg:'#fffbeb', t:'Shell',               s:'Fuel & convenience survey',      r:'Ksh 95', d:'8 min',  url:'shell.html'},
+  {e:'🏦',bg:'#ecfdf5', t:'KCB Bank',            s:'KCB products & services',        r:'Ksh 84', d:'7 min',  url:'kcbbank.html'},
+  {e:'🍟',bg:'#fef2f2', t:'KFC Joint',           s:'Fast food experience survey',    r:'Ksh 74', d:'6 min',  url:'KFC.html'},
+  {e:'🛍️',bg:'#eff6ff', t:'Naivas',             s:'Supermarket shopping habits',    r:'Ksh 56', d:'5 min',  url:'naivas.html'},
+  {e:'📱',bg:'#fdf4ff', t:'Telcom LLC',           s:'Telecom service satisfaction',   r:'Ksh 55', d:'5 min',  url:'telcom.html'},
+  {e:'☕',bg:'#fff7ed', t:'Java Restaurant',     s:'Coffee & dining experience',     r:'Ksh 63', d:'5 min',  url:'javarestaurant.html'},
+  {e:'🥛',bg:'#f0fdf4', t:'Dairy Farm',          s:'Dairy products feedback',        r:'Ksh 45', d:'4 min',  url:'dairyfarm.html'},
+  {e:'👗',bg:'#f5f3ff', t:'Laundry Services',    s:'Laundry & dry cleaning habits',  r:'Ksh 51', d:'4 min',  url:'laundry.html'},
+  {e:'📱',bg:'#e0f2fe', t:'Mobile Apps', s:'Mobile app user experience', r:'Ksh 70', d:'5 min', url:'mobileapps.html'},
+  {e:'🛒',bg:'#fef9c3', t:'Online Shopping', s:'Online shopping experience', r:'Ksh 70', d:'5 min', url:'onlineshopping.html'},
+  {e:'💳',bg:'#dcfce7', t:'Personal Finance', s:'Personal finance habits', r:'Ksh 70', d:'5 min', url:'personalfinance.html'},
+  {e:'📺',bg:'#ede9fe', t:'Smart TVs', s:'Smart TV user experience', r:'Ksh 70', d:'5 min', url:'smarttvs.html'},
+];
+
+/* ═══════════════════════════════════════════════
+   LIVE WITHDRAWALS
+═══════════════════════════════════════════════ */
 const WD = [
   {a:'9,900 KSh', p:'+254762***199', t:'5 minutes ago'},
   {a:'4,500 KSh', p:'+254712***045', t:'12 minutes ago'},
@@ -552,81 +684,100 @@ const WD = [
 ];
 let tIdx = 0;
 
-/* ── SURVEYS ── */
-const SV = [
-  {e:'📱',bg:'#dbeafe',t:'Mobile Usage Survey',     s:'Rate your daily app usage',      r:'150 KSh',d:'5 min'},
-  {e:'🛒',bg:'#ede9fe',t:'Online Shopping Habits',   s:'Share your shopping experience',  r:'200 KSh',d:'8 min'},
-  {e:'📣',bg:'#fce7f3',t:'Brand Awareness Feedback', s:'Evaluate Kenyan brands',          r:'180 KSh',d:'6 min'},
-  {e:'🌿',bg:'#dcfce7',t:'Daily Task Habits',        s:'Health & wellness habits',        r:'120 KSh',d:'5 min'},
-  {e:'💳',bg:'#fef9c3',t:'Paid Withdrawal Survey',   s:'M-Pesa & banking behavior',       r:'250 KSh',d:'10 min'},
-  {e:'⭐',bg:'#fee2e2',t:'Bank & App Reviews',       s:'Review featured apps',            r:'100 KSh',d:'4 min'},
-  {e:'🍔',bg:'#ffedd5',t:'Food Preferences',         s:'Restaurants & delivery apps',     r:'160 KSh',d:'7 min'},
-  {e:'📲',bg:'#e0f2fe',t:'Social Media Survey',      s:'TikTok, Instagram, X usage',      r:'140 KSh',d:'5 min'},
-  {e:'🏋️',bg:'#f0fdf4',t:'Health & Wellness',       s:'Exercise & diet habits',          r:'200 KSh',d:'8 min'},
-  {e:'📊',bg:'#faf5ff',t:'Finance & Apps',           s:'Savings & investment tools',      r:'300 KSh',d:'12 min'},
-];
+/* ═══════════════════════════════════════════════
+   INIT — check localStorage on page load
+═══════════════════════════════════════════════ */
+(function init(){
+  const saved = localStorage.getItem('pais_user');
+  if(saved){
+    user        = JSON.parse(saved);
+    bonusEarned = localStorage.getItem('pais_bonus') === 'true';
+    activated   = localStorage.getItem('pais_activated') === 'true';
+    // Returning user → skip straight to dashboard
+    loadDash();
+    switchPage('dashboard');
+  }
+})();
 
-/* ── LOADER ── */
-function showLoader(ms, cb) {
+/* ═══════════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════════ */
+function showLoader(ms, txt, cb){
+  document.getElementById('loadTxt').textContent = txt || 'Loading...';
   const L = document.getElementById('loader');
   L.classList.add('show');
-  setTimeout(() => { L.classList.remove('show'); if(cb) cb(); }, ms);
+  setTimeout(()=>{ L.classList.remove('show'); if(cb) cb(); }, ms);
 }
 
-/* ── NAVIGATE ── */
-function go(pageId) {
-  showLoader(1200, () => {
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.getElementById('page-'+pageId).classList.add('active');
-    window.scrollTo(0,0);
-  });
+function switchPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  window.scrollTo(0,0);
 }
 
-/* ── AUTH ── */
-function se(id, v){ document.getElementById(id).style.display = v ? 'block':'none'; }
+function go(pageId){
+  showLoader(1200, 'Loading...', ()=>switchPage(pageId));
+}
 
-function doRegister() {
+/* ═══════════════════════════════════════════════
+   REGISTER
+═══════════════════════════════════════════════ */
+function se(id,v){ document.getElementById(id).style.display = v?'block':'none'; }
+
+function doRegister(){
   const name  = document.getElementById('rName').value.trim();
   const email = document.getElementById('rEmail').value.trim();
   const phone = document.getElementById('rPhone').value.trim();
   const pass  = document.getElementById('rPass').value;
   const pass2 = document.getElementById('rPass2').value;
   let ok = true;
-  se('eN',  !name);           if(!name) ok=false;
-  se('eE',  !email||!email.includes('@')); if(!email||!email.includes('@')) ok=false;
-  se('ePh', !phone||phone.length<9);       if(!phone||phone.length<9) ok=false;
-  se('ePa', pass.length<6);               if(pass.length<6) ok=false;
-  se('ePa2',pass!==pass2);                if(pass!==pass2) ok=false;
+  se('eN',  !name);                          if(!name) ok=false;
+  se('eE',  !email||!email.includes('@'));   if(!email||!email.includes('@')) ok=false;
+  se('ePh', !phone||phone.length<9);         if(!phone||phone.length<9) ok=false;
+  se('ePa', pass.length<6);                  if(pass.length<6) ok=false;
+  se('ePa2',pass!==pass2);                   if(pass!==pass2) ok=false;
   if(!ok) return;
 
   user = { name, email, phone };
-  qStep = 0; qAnswers = {}; bonusEarned = false;
+  localStorage.setItem('pais_user', JSON.stringify(user));
+  qStep=0; qAnswers={}; bonusEarned=false;
   renderQ();
   go('onboarding');
 }
 
-function doLogin() {
+/* ═══════════════════════════════════════════════
+   LOGIN
+═══════════════════════════════════════════════ */
+function doLogin(){
   const email = document.getElementById('lEmail').value.trim();
   const pass  = document.getElementById('lPass').value;
   let ok = true;
-  se('eLE', !email); if(!email) ok=false;
-  se('eLP', !pass);  if(!pass)  ok=false;
+  se('eLE',!email); if(!email) ok=false;
+  se('eLP',!pass);  if(!pass)  ok=false;
   if(!ok) return;
-  if(!user) {
+  if(!user){
     const n = email.split('@')[0].replace(/[._]/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
-    user = { name:n, email, phone:'' };
+    user = {name:n, email, phone:''};
+    localStorage.setItem('pais_user', JSON.stringify(user));
   }
   loadDash();
   go('dashboard');
 }
 
-/* ── ONBOARDING ── */
-function renderQ() {
-  const q = Qs[qStep], total = Qs.length;
-  const pct = Math.round(((qStep+1)/total)*100);
+/* ═══════════════════════════════════════════════
+   ONBOARDING
+═══════════════════════════════════════════════ */
+function renderQ(){
+  const q=Qs[qStep], total=Qs.length;
+  const pct=Math.round(((qStep+1)/total)*100);
   document.getElementById('qLabel').textContent = `Question ${qStep+1}/${total}`;
   document.getElementById('qPct').textContent   = `${pct}%`;
   document.getElementById('qBar').style.width   = `${pct}%`;
+
+  // Last question → change button text
+  const isLast = qStep === Qs.length - 1;
+  document.getElementById('nextBtn').textContent =
+    isLast ? '🎉 Claim Ksh 1,000' : 'Next →';
 
   document.getElementById('qCard').innerHTML = `
     <div class="q-head">
@@ -642,122 +793,234 @@ function renderQ() {
         </div>`).join('')}
     </div>`;
 
-  document.getElementById('nextBtn').disabled = (qAnswers[qStep] === undefined);
+  document.getElementById('nextBtn').disabled = (qAnswers[qStep]===undefined);
 }
 
-function pickOpt(i) {
+function pickOpt(i){
   document.querySelectorAll('.q-opt').forEach(o=>o.classList.remove('sel'));
   document.getElementById('qo'+i).classList.add('sel');
   qAnswers[qStep] = i;
   document.getElementById('nextBtn').disabled = false;
 }
 
-function onbNext() {
-  if(qStep < Qs.length-1) {
+function onbNext(){
+  if(qStep < Qs.length-1){
     qStep++;
-    showLoader(800, renderQ);
+    showLoader(800,'', renderQ);
   } else {
     bonusEarned = true;
+    localStorage.setItem('pais_bonus','true');
     loadDash();
-    showLoader(1500, () => {
-      document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-      document.getElementById('page-dashboard').classList.add('active');
-      window.scrollTo(0,0);
-    });
+    showLoader(1500,'Claiming your bonus...', ()=>switchPage('dashboard'));
   }
 }
 
-function onbBack() {
-  if(qStep > 0){ qStep--; renderQ(); }
+function onbBack(){
+  if(qStep>0){ qStep--; renderQ(); }
   else go('register');
 }
 
-/* ── DASHBOARD ── */
-function getGreet() {
-  const h = new Date().getHours();
+/* ═══════════════════════════════════════════════
+   DASHBOARD
+═══════════════════════════════════════════════ */
+function getGreet(){
+  const h=new Date().getHours();
   return h<12?'Good morning':h<17?'Good afternoon':'Good evening';
 }
 
-function loadDash() {
+function loadDash(){
   if(!user) return;
   const first = user.name.split(' ')[0];
-  document.getElementById('dGreet').textContent = `${getGreet()}, ${first}! 👋`;
-  document.getElementById('dBal').textContent   = bonusEarned ? '1,000 KSh' : '0 KSh';
+  document.getElementById('dGreet').textContent =
+    `${getGreet()}, ${first}! 👋`;
+  document.getElementById('dBal').textContent =
+    ((bonusEarned ? 1000 : 0) + SV.filter(x=>completedSurveys().includes(x.url)).reduce((n,x)=>n+Number(x.r.replace(/\D/g,'')),0)).toLocaleString('en-KE')+' KSh';
+
+  // Pre-fill phone in activation modal
+  if(user.phone){
+    const ph = user.phone.replace(/[\s-]/g,'').replace(/^(\+254|254|0)/,'');
+    document.getElementById('actPhone').value = ph;
+  }
+
+  // Update activate banner visibility
+  if(activated){
+    document.getElementById('actBanner').classList.add('hidden');
+    document.getElementById('dSub').textContent =
+      'Your account is active. Start earning with the surveys below!';
+  }
 
   buildSurveys();
+  if(activated && completedSurveys().length>=3 && !isPremium() && !sessionStorage.getItem(premiumKey()+"_shown")){sessionStorage.setItem(premiumKey()+"_shown","1");setTimeout(openPremium,300);}
   buildTicker();
   startTicker();
-
-  setTimeout(()=>{ document.getElementById('loanPop').style.display='flex'; }, 2500);
-  //setTimeout(()=>closeLoan(), 11000);
+  
+  setTimeout(()=>closeLoan(), 11000);
 }
 
-function buildSurveys() {
+/* ═══════════════════════════════════════════════
+   SURVEYS BUILD
+═══════════════════════════════════════════════ */
+function buildSurveys(){
   const g = document.getElementById('survGrid');
   g.innerHTML = SV.map(s=>`
-    <div class="surv-card">
+    <div class="surv-card${activated?' unlocked':''}" onclick="handleSurveyClick('${s.url}', ${activated})">
       <div class="surv-banner" style="background:${s.bg}">
         <div class="sb-em" style="background:rgba(255,255,255,0.5)">${s.e}</div>
-        <div class="sb-in"><div class="sbt">${s.t}</div><div class="sbs">${s.s}</div></div>
-        <div class="sb-rw"><div class="sra">${s.r}</div><span class="srt">⏱ ${s.d}</span></div>
-      </div>
-      <div class="surv-lock">
-        <div class="sl-ico">
-          <svg viewBox="0 0 24 24" fill="none">
-            <rect x="3" y="11" width="18" height="11" rx="2" fill="#f59e0b"/>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="#d97706" stroke-width="2.5"/>
-          </svg>
+        <div class="sb-in">
+          <div class="sbt">${s.t}</div>
+          <div class="sbs">${s.s}</div>
         </div>
-        <div>
-          <div class="sl-t">Activate Account Required</div>
-          <div class="sl-s">Activate your account to unlock all surveys and start earning.</div>
+        <div class="sb-rw">
+          <div class="sra">${s.r}</div>
+          <span class="srt">⏱ ${s.d}</span>
         </div>
       </div>
+      ${activated
+        ? `<div class="surv-action">
+             <span>Questions: Available</span>
+             <button class="start-btn" onclick="event.stopPropagation();startSurvey('${s.url}')">Start Survey</button>
+           </div>`
+        : `<div class="surv-lock">
+             <div class="sl-ico">
+               <svg viewBox="0 0 24 24" fill="none">
+                 <rect x="3" y="11" width="18" height="11" rx="2" fill="#f59e0b"/>
+                 <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="#d97706" stroke-width="2.5"/>
+               </svg>
+             </div>
+             <div>
+               <div class="sl-t">Activate Account Required</div>
+               <div class="sl-s">Tap to activate and unlock all surveys.</div>
+             </div>
+           </div>`
+      }
     </div>`).join('');
 }
 
-function buildTicker() {
-  const w = document.getElementById('tickerWrap');
-  w.innerHTML = WD.map(d=>`
-    <div class="t-item">
-      <div class="t-chk">✓</div>
-      <div class="t-inf">
-        <div class="t-amt">${d.a}</div>
-        <div class="t-ph">${d.p}</div>
-        <div class="t-tm">${d.t}</div>
-      </div>
-      <span class="t-pd">Paid</span>
-    </div>`).join('');
+function handleSurveyClick(url, isActivated){
+  if(!isActivated){ openActModal(); return; }
+  startSurvey(url);
+}
+
+function startSurvey(url){
+  sessionStorage.setItem("pais_survey_entry",url);
+  showLoader(1000,'Opening survey...', ()=>{ window.location.href = url; });
+}
+
+/* ═══════════════════════════════════════════════
+   TICKER
+═══════════════════════════════════════════════ */
+function buildTicker(){
+  document.getElementById('tickerWrap').innerHTML =
+    WD.map(d=>`
+      <div class="t-item">
+        <div class="t-chk">✓</div>
+        <div class="t-inf">
+          <div class="t-amt">${d.a}</div>
+          <div class="t-ph">${d.p}</div>
+          <div class="t-tm">${d.t}</div>
+        </div>
+        <span class="t-pd">Paid</span>
+      </div>`).join('');
 }
 
 const tickerMsgs = [
-  '✨ Another satisfied member earned!',
+  '✨ Example transaction only',
   '🎉 Someone just got paid instantly!',
   '💚 Real money, real people in Kenya!',
-  '🔥 New withdrawal every few minutes!',
-  '🚀 Join thousands already earning!',
+  '🔥 Sample withdrawal notifications',
+  '🚀 Explore available surveys!',
 ];
 
-function startTicker() {
+function startTicker(){
   if(tickerTimer) clearInterval(tickerTimer);
   tIdx = 0;
   tickerTimer = setInterval(()=>{
     tIdx = (tIdx+1) % WD.length;
-    document.getElementById('tickerWrap').style.transform = `translateY(-${tIdx*80}px)`;
+    document.getElementById('tickerWrap').style.transform=`translateY(-${tIdx*80}px)`;
     document.getElementById('tickerFt').textContent = tickerMsgs[tIdx % tickerMsgs.length];
   }, 3000);
 }
 
-/* ── UTILS ── */
+/* ═══════════════════════════════════════════════
+   ACTIVATION MODAL
+═══════════════════════════════════════════════ */
+function openActModal(){
+  if(activated) return;
+  document.getElementById('actModal').classList.add('show');
+}
+function closeActModal(){
+  document.getElementById('actModal').classList.remove('show');
+}
+function normalizeTestPhone(v){
+  let d=String(v||'').replace(/\D/g,'').replace(/^254/,'').replace(/^0/,'');
+  if(!/^[17]\d{8}$/.test(d)) throw Error('Enter a valid Kenyan M-Pesa number.');
+  return '0'+d;
+}
+function activateTestAccount(){if(!user)return;onPaymentSuccess();}
+function premiumKey(){return 'pais_test_premium_'+String(user?.email||'').toLowerCase();}
+function isPremium(){return localStorage.getItem(premiumKey())==='true';}
+function openPremium(){if(!activated||isPremium())return;document.getElementById('premiumModal').classList.add('show');}
+function closePremium(){document.getElementById('premiumModal').classList.remove('show');}
+function upgradeTest(){localStorage.setItem(premiumKey(),'true');closePremium();}
+function openWithdrawModal(){
+  if(!activated){openActModal();return;}
+  if(!isPremium()){openPremium();return;}
+
+  document.getElementById('wdBalance').textContent=document.getElementById('dBal').textContent;
+  document.getElementById('wdPhone').value=String(user?.phone||'').replace(/\D/g,'').replace(/^254/,'0');
+  document.getElementById('wdAmount').value='';
+  document.getElementById('wdModal').classList.add('show');
+}
+function closeWithdrawModal(){document.getElementById('wdModal').classList.remove('show');}
+let wdToastTimer;
+function previewWithdrawal(){
+  const t=document.getElementById('wdToast');
+  const amount=Number(document.getElementById('wdAmount').value);
+  t.textContent=!Number.isInteger(amount)||amount<100||amount>1000?'Enter a whole amount between KES 100 and KES 1,000.':'Withdrawal feature is coming soon';t.style.display='block';
+  clearTimeout(wdToastTimer);wdToastTimer=setTimeout(()=>t.style.display='none',3500);
+}
+function onPaymentSuccess(){
+  activated = true;
+  localStorage.setItem('pais_activated','true');
+  setPayStatus('success','✅ Test activation complete.');
+
+  setTimeout(()=>{
+    closeActModal();
+    // Update dashboard
+    document.getElementById('actBanner').classList.add('hidden');
+    document.getElementById('dSub').textContent =
+      'Your account is active. Start earning with the surveys below!';
+    buildSurveys(); // rebuild cards as unlocked
+    showLoader(800,'Unlocking surveys...',()=>{});
+  }, 1800);
+}
+
+function setPayStatus(cls, html){
+  const el = document.getElementById('payStatus');
+  el.className = `pay-status ${cls}`;
+  el.innerHTML = `<p>${html}</p>`;
+}
+
+/* ═══════════════════════════════════════════════
+   UTILS
+═══════════════════════════════════════════════ */
 function tp(id){ const e=document.getElementById(id); e.type=e.type==='password'?'text':'password'; }
 
 function setNav(btn){
-  document.querySelectorAll('.ni').forEach(n=>{ n.classList.remove('active'); const b=n.querySelector('.nav-bar'); if(b)b.remove(); });
+  document.querySelectorAll('.ni').forEach(n=>{
+    n.classList.remove('active');
+    const b=n.querySelector('.nav-bar'); if(b) b.remove();
+  });
   btn.classList.add('active');
   const bar=document.createElement('div'); bar.className='nav-bar'; btn.appendChild(bar);
 }
 
 function closeLoan(){ const p=document.getElementById('loanPop'); if(p) p.style.display='none'; }
+
+// Close modal on backdrop click
+document.getElementById('actModal').addEventListener('click',function(e){
+  if(e.target===this) closeActModal();
+});
 </script>
 </body>
 </html>

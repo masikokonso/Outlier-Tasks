@@ -1,0 +1,3 @@
+function demoUser(){try{return JSON.parse(localStorage.getItem('pais_user')||'null')}catch{return null}}
+function recordSurveyCompletion(id,amount){const u=demoUser();if(!u||localStorage.getItem('pais_activated')!=='true')return false;const k='pais_demo_completed_'+String(u.email||'').toLowerCase();let a=JSON.parse(localStorage.getItem(k)||'[]');if(!a.includes(id)){a.push(id);localStorage.setItem(k,JSON.stringify(a));}return true;}
+function completedSurveys(){try{const u=demoUser();if(!u)return [];const a=JSON.parse(localStorage.getItem('pais_demo_completed_'+String(u.email||'').toLowerCase())||'[]');return Array.isArray(a)?a:[];}catch{return [];}}
