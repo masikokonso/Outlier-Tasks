@@ -325,6 +325,7 @@
   .pay-status-spinner{width:20px;height:20px;border:2px solid #fed7aa;border-top-color:var(--orange);border-radius:50%;animation:spin .7s linear infinite;display:inline-block;margin-right:6px;vertical-align:middle;}
   
 /* SCREENING PASSED POPUP */
+
 .screening-overlay {
   position: fixed;
   inset: 0;
@@ -333,7 +334,7 @@
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 16px;
 }
 
 .screening-overlay.show {
@@ -342,56 +343,46 @@
 
 .screening-modal {
   width: 100%;
-  max-width: 430px;
+  max-width: 350px;
+  max-height: 90vh;
+  overflow-y: auto;
   background: white;
-  border-radius: 4px;
-  padding: 30px 24px 36px;
+  border-radius: 12px;
+  padding: 20px 18px;
   text-align: center;
   box-shadow: 0 10px 35px rgba(0,0,0,.25);
   animation: screeningPop .3s ease;
 }
 
-@keyframes screeningPop {
-  from {
-    transform: scale(.88);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-
 .screening-icon {
-  font-size: 65px;
-  margin-bottom: 15px;
-}
-
-.screening-title {
-  font-size: 29px;
-  font-weight: 800;
-  color: #187943;
+  font-size: 42px;
   margin-bottom: 8px;
 }
 
+.screening-title {
+  font-size: 21px;
+  font-weight: 800;
+  color: #187943;
+  margin-bottom: 5px;
+}
+
 .screening-party {
-  font-size: 35px;
-  margin-bottom: 18px;
+  font-size: 27px;
+  margin-bottom: 10px;
 }
 
 .screening-reward {
-  font-size: 38px;
+  font-size: 27px;
   font-weight: 800;
   color: #facc15;
-  text-shadow: 1px 2px 3px rgba(0,0,0,.2);
-  margin-bottom: 28px;
+  margin-bottom: 16px;
 }
 
 .screening-description {
-  font-size: 19px;
-  line-height: 1.55;
+  font-size: 14px;
+  line-height: 1.5;
   color: #444;
-  margin-bottom: 38px;
+  margin-bottom: 22px;
 }
 
 .screening-btn {
@@ -400,16 +391,11 @@
   color: white;
   border: none;
   border-radius: 35px;
-  padding: 16px 12px;
-  font-size: 19px;
+  padding: 13px 10px;
+  font-size: 15px;
   font-weight: 800;
-  letter-spacing: 1px;
+  letter-spacing: .5px;
   cursor: pointer;
-  box-shadow: 0 4px 8px rgba(0,0,0,.2);
-}
-
-.screening-btn:active {
-  transform: scale(.98);
 }
 </style>
 </head>
