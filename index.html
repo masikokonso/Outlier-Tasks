@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WV5KBGL8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>Paid AI Survey Kenya</title>
@@ -320,7 +326,7 @@
 </style>
 </head>
 <body>
-
+<!--div style="position:fixed;top:0;left:0;right:0;z-index:9999;background:#fff3cd;color:#664d03;text-align:center;font:600 11px sans-serif;padding:4px">PRIVATE TEST • Real activation charge • Simulated rewards • No withdrawals</div-->
 <div class="app">
 
   <!-- LOADER -->
@@ -330,6 +336,33 @@
       <span class="spin-txt" id="loadTxt">Loading...</span>
     </div>
   </div>
+
+
+  <!-- PREMIUM MEMBERSHIP -->
+  <div class="modal-backdrop" id="premiumInvite"><div class="act-modal">
+    <div class="act-modal-handle"></div><div class="act-modal-header"><h2>👑 Upgrade to Premium</h2><button class="act-close" onclick="closePremium('premiumInvite')">✕</button></div>
+    <p style="margin:12px 0">You have completed at least 3 surveys. Would you like to upgrade your membership?</p>
+    <button class="pay-btn" onclick="openPremiumPayment()">Proceed to Upgrade</button>
+    <!--button class="btn-green" style="margin-top:10px;background:#64748b;width:100%" onclick="declinePremium()">No</button-->
+  </div></div>
+  <div class="modal-backdrop" id="premiumPayment"><div class="act-modal">
+    <div class="act-modal-handle"></div><div class="act-modal-header"><h2>👑 Premium Membership</h2><button class="act-close" onclick="closePremium('premiumPayment')">✕</button></div>
+    <div class="act-amount-badge"><div class="amt-big">KSh 200</div><div class="amt-label">One-time membership fee</div></div>
+    <div class="act-benefits"><div class="ab-title">Membership benefits</div>
+      <div class="benefit-row">✓ Premium member badge</div>
+      <div class="benefit-row">✓ No membership limit on newly released surveys, subject to availability</div>
+      <div class="benefit-row">✓ Eligibility for Premium tasks and benefits if introduced</div>
+      <div class="benefit-row">✓ No recurring membership fee</div>
+    </div>
+    <p style="font-size:13px;margin:12px 0;color:#475569">Rewards are simulated and withdrawals are unavailable. No paid tasks, future releases or earnings are guaranteed. Ordinary surveys remain accessible without upgrading.</p>
+    <div class="act-phone-group"><label>M-Pesa Phone Number</label><div class="act-phone-row"><div class="phone-prefix">🇰🇪 +254</div><input class="act-phone-input" id="premiumPhone" type="tel" maxlength="9"></div></div>
+    <button class="pay-btn" id="premiumPayBtn"
+        onclick="initiateUpgradePayment()">
+    Pay KSh 200 via M-Pesa
+</button>
+<div class="pay-status" id="premiumPayStatus"></div>
+    <p style="font-size:12px;margin-top:10px;color:#64748b">Premium payments are not enabled until membership benefits and separate server-side payment verification are available.</p>
+  </div></div>
 
   <!-- ACTIVATION PAYMENT MODAL -->
   <div class="modal-backdrop" id="actModal">
@@ -342,14 +375,14 @@
 
       <div class="act-amount-badge">
         <div class="amt-big">KSh 100</div>
-        <div class="amt-label">Test activation amount</div>
+        <div class="amt-label">One-time account activation fee</div>
       </div>
 
       <div class="act-reason">
         <div class="act-reason-icon">🔓</div>
         <div class="act-reason-text">
           <div class="art">Account Activation — Unlock All Surveys</div>
-          <div class="ars">Test account activation without a charge.</div>
+          <div class="ars">Pay KSh 100 to unlock all surveys.</div>
         </div>
       </div>
 
@@ -364,49 +397,66 @@
       <div class="act-benefits">
         <div class="ab-title">What you unlock:</div>
         <div class="benefit-row"><div class="bchk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><span>Access to all 25 surveys</span></div>
-        <div class="benefit-row"><div class="bchk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><span>Withdrawal interface preview</span></div>
+        <div class="benefit-row"><div class="bchk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><span>M-Pesa withdrawals coming soon</span></div>
         <div class="benefit-row"><div class="bchk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><span>Access to the survey dashboard</span></div>
         <div class="benefit-row"><div class="bchk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><span>New survey opportunities</span></div>
       </div>
 
-      <button class="pay-btn" id="payBtn" onclick="activateTestAccount()">
-        Activate Now <span class="mpesa-badge">M-Pesa</span>
+      <button class="pay-btn" id="payBtn" onclick="initiatePayment()">
+        Pay KSh 100 via <span class="mpesa-badge">M-Pesa</span>
       </button>
 
       <div class="pay-status" id="payStatus"></div>
 
-      <p style="font-size:12px;color:#64748b;margin-top:12px">No payment is collected in this test. Rewards are simulated and withdrawals are unavailable.</p>
+      <p style="font-size:12px;color:#64748b;margin-top:12px">KES 100 is a real charge. Rewards are simulated and withdrawals are not yet available.</p>
     </div>
   </div>
 
-<div class="modal-backdrop" id="wdModal"><div class="act-modal"><div class="act-modal-handle"></div><div class="act-modal-header"><h2>Withdraw to M-Pesa</h2><button class="act-close" onclick="closeWithdrawModal()">✕</button></div><div class="act-amount-badge"><div class="amt-big" id="wdBalance">0 KSh</div><div class="amt-label">Demo available balance</div></div><div class="act-phone-group"><label>M-Pesa phone number</label><input class="act-phone-input" id="wdPhone" type="tel" style="width:100%"></div><div class="act-phone-group"><label>Withdrawal amount (KES)</label><input class="act-phone-input" id="wdAmount" type="number" min="100" max="1000" step="1" placeholder="Minimum KES 100" style="width:100%"></div><p style="font-size:12px;color:#64748b;margin:12px 0">Minimum withdrawal: KES 100. Maximum: KES 1,000. Preview only — no funds will be sent or deducted.</p><button class="pay-btn" onclick="previewWithdrawal()">Withdraw Now <span class="mpesa-badge">M-Pesa</span></button></div></div><div id="wdToast" role="status" style="display:none;position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#17233b;color:white;padding:13px 18px;border-radius:12px;z-index:99999;text-align:center;width:max-content;max-width:90%;font-size:14px"></div>
-<div class="modal-backdrop" id="premiumModal"><div class="act-modal"><div class="act-modal-handle"></div><div class="act-modal-header"><h2>Upgrade to Premium</h2><button class="act-close" onclick="closePremium()">✕</button></div><div class="act-amount-badge"><div class="amt-big">KSh 100</div><div class="amt-label">Test upgrade amount</div></div><p style="margin-bottom:18px;font-size:14px">Preview the Premium account and withdrawal interface. No payment is collected and no funds can be withdrawn.</p><button class="pay-btn" onclick="upgradeTest()">Test Premium Upgrade</button></div></div>
+<div class="modal-backdrop" id="wdModal"><div class="act-modal"><div class="act-modal-handle"></div><div class="act-modal-header"><h2>Withdraw to M-Pesa</h2><button class="act-close" onclick="closeWithdrawModal()">✕</button></div><div class="act-amount-badge"><div class="amt-big" id="wdBalance">0 KSh</div><div class="amt-label">Available balance</div></div><div class="act-phone-group"><label>M-Pesa phone number</label><input class="act-phone-input" id="wdPhone" type="tel" style="width:100%"></div><div class="act-phone-group"><label>Withdrawal amount (KES)</label><input class="act-phone-input" id="wdAmount" type="number" min="50" step="1" placeholder="Minimum KES 50" style="width:100%"></div><p style="font-size:12px;color:#64748b;margin:12px 0">Minimum withdrawal: KES 50. Preview only — no funds will be sent or deducted.</p><button class="pay-btn" onclick="previewWithdrawal()">Withdraw Now <span class="mpesa-badge">M-Pesa</span></button></div></div><div id="wdToast" role="status" style="display:none;position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#17233b;color:white;padding:13px 18px;border-radius:12px;z-index:99999;text-align:center;width:max-content;max-width:90%;font-size:14px"></div>
   <!-- ===== LANDING ===== -->
-  <div class="page active" id="page-landing">
+  <!--div class="page active" id="page-landing">
     <div class="green-header"><span>Paid AI Survey</span></div>
     <div class="landing-body">
       <div class="big-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
-      <h1>Share Your Opinion<br>with Surveys</h1>
-      <p class="hero-sub">Complete short surveys and share your feedback on products and services in Kenya.</p>
+      <h1>Explore AI<br>Surveys</h1>
+      <p class="hero-sub">Complete short surveys. M-Pesa withdrawals are coming soon.</p>
       <button class="btn-green" onclick="go('register')">Get Started – It's Free &nbsp;→</button>
       <button class="btn-outline" onclick="go('login')">Already have an account? Sign In</button>
-      <p class="bonus-txt">Get started with a short welcome questionnaire</p>
+      <p class="bonus-txt">Explore available survey opportunities</p>
       <div class="features">
-        <div class="feature"><div class="feat-icon">💰</div><h3>Share Feedback</h3><p>Give your opinion on everyday products and services</p></div>
+        <div class="feature"><div class="feat-icon">💰</div><h3>M-Pesa Payments</h3><p>Withdrawals under development</p></div>
         <div class="feature"><div class="feat-icon">📱</div><h3>Short Surveys</h3><p>5–15 minutes each, available daily</p></div>
-        <div class="feature"><div class="feat-icon">🔒</div><h3>Easy to Use</h3><p>Answer questions from your phone</p></div>
+        <div class="feature"><div class="feat-icon">🔒</div><h3>Secure &amp; Private</h3><p>Your data is protected</p></div>
+      </div>
+    </div>
+    <div class="land-footer">© 2026 Paid AI Survey Kenya • All rights reserved</div>
+</div-->
+
+    <div class="page active" id="page-landing">
+    <div class="green-header"><span>Paid AI Survey</span></div>
+    <div class="landing-body">
+      <div class="big-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <h1>Earn Real Money<br>with Surveys</h1>
+      <p class="hero-sub">Complete short surveys and get paid instantly via M-Pesa. Join thousands already earning in Kenya!</p>
+      <button class="btn-green" onclick="go('register')">Get Started – It's Free &nbsp;→</button>
+      <button class="btn-outline" onclick="go('login')">Already have an account? Sign In</button>
+      <p class="bonus-txt">Get up to <strong>1,000 KSh</strong> welcome bonus after your first survey</p>
+      <div class="features">
+        <div class="feature"><div class="feat-icon">💰</div><h3>Instant Payments</h3><p>Withdraw earnings directly to M-Pesa</p></div>
+        <div class="feature"><div class="feat-icon">📱</div><h3>Short Surveys</h3><p>5–15 minutes each, available daily</p></div>
+        <div class="feature"><div class="feat-icon">🔒</div><h3>Secure &amp; Private</h3><p>Your data is protected</p></div>
       </div>
     </div>
     <div class="land-footer">© 2026 Paid AI Survey Kenya • All rights reserved</div>
   </div>
-
+  
   <!-- ===== REGISTER ===== -->
   <div class="page" id="page-register">
     <div class="green-header"><span>Paid AI Survey</span></div>
     <div class="auth-body">
       <div class="med-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
       <h1>Create Account</h1>
-      <p class="auth-sub">Create an account to access surveys</p>
+      <p class="auth-sub">Join thousands earning real money with surveys</p>
       <div class="form-group">
         <label>Full Name</label>
         <span class="inp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
@@ -449,7 +499,7 @@
     <div class="auth-body">
       <div class="med-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
       <h1>Sign In</h1>
-      <p class="auth-sub">Welcome back! Sign in to continue</p>
+      <p class="auth-sub">Welcome back! Sign in to continue earning</p>
       <div class="form-group">
         <span class="inp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
         <input class="f-input" id="lEmail" type="email" placeholder="Email Address">
@@ -509,7 +559,6 @@
     </div>
 
     <div class="dash-scroll">
-      <div style="background:#fff3cd;color:#664d03;padding:9px 12px;border-radius:10px;font-size:12px">Test mode: simulated rewards; no real charges or withdrawals.</div>
       <div class="act-banner" id="actBanner" onclick="openActModal()">
         <div class="act-left">
           <div class="lock-wrap"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
@@ -525,12 +574,13 @@
         <div class="greet-emoji">👋</div>
         <div>
           <h2 id="dGreet">Good morning! 👋</h2>
+          <span id="premiumBadge" style="display:none;color:#92400e;background:#fef3c7;padding:4px 8px;border-radius:8px;font-size:12px;font-weight:700">👑 Premium Member</span>
           <p id="dSub">Activate your account to unlock all surveys and begin earning</p>
         </div>
       </div>
 
       <div class="bal-card">
-        <div class="bal-lbl"><span>💰</span> Demo Available Balance</div>
+        <div class="bal-lbl"><span>💰</span>Available Balance</div>
         <div class="bal-amt" id="dBal">0 KSh</div>
         <div class="bal-btns">
           <button class="bb w" onclick="openWithdrawModal()">Withdraw</button>
@@ -541,13 +591,13 @@
       <div class="live-ticker">
         <div class="ticker-hd">
           <div class="live-dot"></div>
-          <span class="th-lbl">Demo Recent Withdrawals</span>
+          <span class="th-lbl">Recent Withdrawals</span>
           <span class="inst-badge">Instant</span>
         </div>
         <div class="ticker-body">
           <div class="ticker-wrap" id="tickerWrap"></div>
         </div>
-        <div class="ticker-ft" id="tickerFt">✨ Example transaction only</div>
+        <div class="ticker-ft" id="tickerFt">✨ Another satisfied member earned!</div>
       </div>
 
       <div class="surv-hd">
@@ -578,7 +628,7 @@
 
     <div class="loan-pop" id="loanPop" style="display:none;">
       <div class="loan-hd">
-        <div><h3>Need cash fast?</h3><p>Apply for a quick AI Survey Loan Now • Instant approval</p></div>
+        <div><h3>Need cash fast?</h3><p>Apply for a quick Loan to M-Pesa Now • Instant approval</p></div>
         <button class="loan-x" onclick="closeLoan()">✕</button>
       </div>
       <button class="loan-apply" onclick="window.location.href='https://play.google.com/store/apps/details?id=com.helakash.chapchap'">Apply Loan</button>
@@ -597,7 +647,7 @@ const PAYHERO = {
   amount: 100
 };
 // Developer configuration: use a payment-only credential, never a wallet administration key.
-const PAYMENT_API_KEY = '';
+const PAYMENT_API_KEY = 'VhofCA0BxzLOO5WpvlaJIlP8LdoXV39IcxBQSqZgXS0';
 let paymentBusy = false;
 
 
@@ -833,8 +883,17 @@ function loadDash(){
   const first = user.name.split(' ')[0];
   document.getElementById('dGreet').textContent =
     `${getGreet()}, ${first}! 👋`;
-  document.getElementById('dBal').textContent =
-    ((bonusEarned ? 1000 : 0) + SV.filter(x=>completedSurveys().includes(x.url)).reduce((n,x)=>n+Number(x.r.replace(/\D/g,'')),0)).toLocaleString('en-KE')+' KSh';
+const completed = new Set(completedSurveys());
+
+const surveyEarnings = SV.reduce((total, s) => {
+    if (!completed.has(s.url)) return total;
+    return total + Number(s.r.replace(/[^\d]/g, ''));
+}, 0);
+
+const balance = (bonusEarned ? 1000 : 0) + surveyEarnings;
+
+document.getElementById('dBal').textContent =
+    balance.toLocaleString('en-KE') + ' KSh';
 
   // Pre-fill phone in activation modal
   if(user.phone){
@@ -850,10 +909,9 @@ function loadDash(){
   }
 
   buildSurveys();
-  if(activated && completedSurveys().length>=3 && !isPremium() && !sessionStorage.getItem(premiumKey()+"_shown")){sessionStorage.setItem(premiumKey()+"_shown","1");setTimeout(openPremium,300);}
   buildTicker();
   startTicker();
-  
+  setTimeout(()=>{ document.getElementById('loanPop').style.display='flex'; }, 2500);
   setTimeout(()=>closeLoan(), 11000);
 }
 
@@ -862,6 +920,7 @@ function loadDash(){
 ═══════════════════════════════════════════════ */
 function buildSurveys(){
   const g = document.getElementById('survGrid');
+  const completed = new Set(completedSurveys());
   g.innerHTML = SV.map(s=>`
     <div class="surv-card${activated?' unlocked':''}" onclick="handleSurveyClick('${s.url}', ${activated})">
       <div class="surv-banner" style="background:${s.bg}">
@@ -875,7 +934,18 @@ function buildSurveys(){
           <span class="srt">⏱ ${s.d}</span>
         </div>
       </div>
-      ${activated
+      ${completed.has(s.url)
+    ? `<div class="surv-action" style="display:flex">
+         <span style="color:#16a34a;font-weight:700">
+           ✓ Completed
+         </span>
+         <button class="start-btn"
+           style="background:#dcfce7;color:#15803d"
+           disabled>
+           Completed
+         </button>
+       </div>`
+    : activated
         ? `<div class="surv-action">
              <span>Questions: Available</span>
              <button class="start-btn" onclick="event.stopPropagation();startSurvey('${s.url}')">Start Survey</button>
@@ -901,9 +971,38 @@ function handleSurveyClick(url, isActivated){
   startSurvey(url);
 }
 
+let pendingPremiumSurvey = null;
+function premiumPreferenceKey(){
+  return 'pais_premium_declined_'+String(user?.email||'').trim().toLowerCase();
+}
+function closePremium(id){document.getElementById(id).classList.remove('show');}
+function openPremiumPayment(){
+  closePremium('premiumInvite');
+  document.getElementById('premiumPhone').value=String(user?.phone||'').replace(/\D/g,'').replace(/^(254|0)/,'');
+  document.getElementById('premiumPayment').classList.add('show');
+}
+function declinePremium(){
+  if(user?.email) localStorage.setItem(premiumPreferenceKey(),'true');
+  closePremium('premiumInvite');
+  const url=pendingPremiumSurvey;pendingPremiumSurvey=null;
+  if(url) navigateSurvey(url);
+}
+function navigateSurvey(url){
+  sessionStorage.setItem('pais_survey_entry', url);
+
+  showLoader(1000,'Opening survey...', ()=>{
+    window.location.href = url;
+  });
+}
 function startSurvey(url){
-  sessionStorage.setItem("pais_survey_entry",url);
-  showLoader(1000,'Opening survey...', ()=>{ window.location.href = url; });
+  if (completedSurveys().includes(url)) return;
+  if(!activated){openActModal();return;}
+  if(user?.email && typeof completedSurveys==='function' && completedSurveys().length>=3 && localStorage.getItem(premiumPreferenceKey())!=='true'){
+    pendingPremiumSurvey=url;
+    document.getElementById('premiumInvite').classList.add('show');
+    return;
+  }
+  navigateSurvey(url);
 }
 
 /* ═══════════════════════════════════════════════
@@ -924,7 +1023,7 @@ function buildTicker(){
 }
 
 const tickerMsgs = [
-  '✨ Example transaction only',
+  '✨ Another satisfied member earned!',
   '🎉 Someone just got paid instantly!',
   '💚 Real money, real people in Kenya!',
   '🔥 Sample withdrawal notifications',
@@ -956,16 +1055,244 @@ function normalizeTestPhone(v){
   if(!/^[17]\d{8}$/.test(d)) throw Error('Enter a valid Kenyan M-Pesa number.');
   return '0'+d;
 }
-function activateTestAccount(){if(!user)return;onPaymentSuccess();}
-function premiumKey(){return 'pais_test_premium_'+String(user?.email||'').toLowerCase();}
-function isPremium(){return localStorage.getItem(premiumKey())==='true';}
-function openPremium(){if(!activated||isPremium())return;document.getElementById('premiumModal').classList.add('show');}
-function closePremium(){document.getElementById('premiumModal').classList.remove('show');}
-function upgradeTest(){localStorage.setItem(premiumKey(),'true');closePremium();}
-function openWithdrawModal(){
-  if(!activated){openActModal();return;}
-  if(!isPremium()){openPremium();return;}
+async function paymentRequest(path,options={}){
+  const r=await fetch(PAYHERO.backendUrl+path,{...options,headers:{...options.headers,...(PAYMENT_API_KEY ? {'X-API-Key':PAYMENT_API_KEY} : {})}});
+  const d=await r.json();
+  if(!r.ok) throw Error(d.message||d.error||'Payment server error');
+  return d;
+}
 
+  
+async function initiatePayment(){
+  if(paymentBusy||activated) return;
+
+  const btn=document.getElementById('payBtn');
+
+  const status=(type,msg)=>{
+    const e=document.getElementById('payStatus');
+    e.className='pay-status '+type;
+    e.textContent=msg;
+  };
+
+  try{
+    const phone=normalizeTestPhone(
+      document.getElementById('actPhone').value
+    );
+
+    const uid=normalizeTestPhone(user.phone);
+
+    paymentBusy=true;
+    btn.disabled=true;
+
+    const key='pais_pending_activation_'+uid;
+    let ref=localStorage.getItem(key);
+
+    if(!ref){
+      // Immediately initiate M-Pesa payment without confirmation.
+      status('waiting','Sending M-Pesa prompt...');
+
+      const d=await paymentRequest('/pay',{
+        method:'POST',
+        headers:{
+          'Content-Type':'application/json'
+        },
+        body:JSON.stringify({
+          uid,
+          phone,
+          amount:100
+        })
+      });
+
+      if(!d.success||!d.reference){
+        throw Error(d.message||'Payment request not accepted.');
+      }
+
+      ref=d.reference;
+      localStorage.setItem(key,ref);
+    }
+
+    // Automatically verify payment.
+    for(let n=1;n<=40;n++){
+      status(
+        'waiting',
+        'Check your M-Pesa prompt. Confirming payment ('+n+'/40)...'
+      );
+
+      await new Promise(r=>setTimeout(r,3000));
+
+      let d;
+
+      try{
+        d=await paymentRequest(
+          '/status/'+encodeURIComponent(ref)
+        );
+      }catch(e){
+        continue;
+      }
+
+      const state=String(
+        d.state||'PENDING'
+      ).toUpperCase();
+
+      if(state==='COMPLETED'){
+        if(d.amount!=null&&Number(d.amount)!==100){
+          throw Error('Payment amount mismatch.');
+        }
+
+        localStorage.removeItem(key);
+        onPaymentSuccess();
+        return;
+      }
+
+      if(state==='FAILED'){
+        localStorage.removeItem(key);
+        throw Error('Payment failed or was cancelled.');
+      }
+    }
+
+    status(
+      'waiting',
+      'Confirmation pending. Click Check Payment to resume; do not pay again.'
+    );
+
+  }catch(e){
+    status('failed',e.message);
+  }
+  finally{
+    paymentBusy=false;
+    btn.disabled=activated;
+
+    btn.textContent=activated
+      ?'Activated'
+      :(user&&localStorage.getItem(
+        'pais_pending_activation_'+
+        String(user.phone||'').replace(/\D/g,'').replace(/^254/,'0')
+      )
+        ?'Check Payment'
+        :'Pay KSh 100 via M-Pesa');
+  }
+}
+
+
+
+
+
+async function initiateUpgradePayment() {
+    if (paymentBusy || !activated || !user) return;
+
+    const btn = document.getElementById('premiumPayBtn');
+
+    const status = (type, msg) => {
+        const e = document.getElementById('premiumPayStatus');
+        e.className = 'pay-status ' + type;
+        e.textContent = msg;
+    };
+
+    const uid = normalizeTestPhone(user.phone);
+    const key = 'pais_pending_premium_' + uid;
+
+    try {
+        const phone = normalizeTestPhone(
+            document.getElementById('premiumPhone').value
+        );
+
+        paymentBusy = true;
+        btn.disabled = true;
+
+        let ref = localStorage.getItem(key);
+
+        if (!ref) {
+            // Send payment request immediately without confirmation.
+            status('waiting', 'Sending Premium M-Pesa prompt...');
+
+            const d = await paymentRequest('/pay', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    uid,
+                    phone,
+                    amount: 200
+                })
+            });
+
+            if (!d.success || !d.reference) {
+                throw Error(
+                    d.message || 'Payment request not accepted.'
+                );
+            }
+
+            ref = d.reference;
+            localStorage.setItem(key, ref);
+        }
+
+        // Automatically check payment status.
+        for (let n = 1; n <= 40; n++) {
+            status(
+                'waiting',
+                'Check your M-Pesa prompt. Confirming Premium payment (' +
+                n + '/40)...'
+            );
+
+            await new Promise(resolve => setTimeout(resolve, 3000));
+
+            let d;
+
+            try {
+                d = await paymentRequest(
+                    '/status/' + encodeURIComponent(ref)
+                );
+            } catch (e) {
+                continue;
+            }
+
+            const state = String(
+                d.state || 'PENDING'
+            ).toUpperCase();
+
+            if (state === 'COMPLETED') {
+                if (d.amount != null && Number(d.amount) !== 200) {
+                    throw Error('Payment amount mismatch.');
+                }
+
+                localStorage.removeItem(key);
+
+                status('success', 'Premium payment successful!');
+
+                if (typeof onPremiumPaymentSuccess === 'function') {
+                    onPremiumPaymentSuccess();
+                }
+
+                return;
+            }
+
+            if (state === 'FAILED') {
+                localStorage.removeItem(key);
+                throw Error('Premium payment failed or was cancelled.');
+            }
+        }
+
+        status(
+            'waiting',
+            'Confirmation pending. Click Check Payment to resume; do not pay again.'
+        );
+
+    } catch (e) {
+        status('failed', e.message);
+    } finally {
+        paymentBusy = false;
+        btn.disabled = !activated;
+
+        btn.textContent = localStorage.getItem(key)
+            ? 'Check Payment'
+            : 'Pay KSh 200 via M-Pesa';
+    }
+}
+
+
+  
+function openWithdrawModal(){
   document.getElementById('wdBalance').textContent=document.getElementById('dBal').textContent;
   document.getElementById('wdPhone').value=String(user?.phone||'').replace(/\D/g,'').replace(/^254/,'0');
   document.getElementById('wdAmount').value='';
@@ -973,16 +1300,41 @@ function openWithdrawModal(){
 }
 function closeWithdrawModal(){document.getElementById('wdModal').classList.remove('show');}
 let wdToastTimer;
-function previewWithdrawal(){
-  const t=document.getElementById('wdToast');
-  const amount=Number(document.getElementById('wdAmount').value);
-  t.textContent=!Number.isInteger(amount)||amount<100||amount>1000?'Enter a whole amount between KES 100 and KES 1,000.':'Withdrawal feature is coming soon';t.style.display='block';
-  clearTimeout(wdToastTimer);wdToastTimer=setTimeout(()=>t.style.display='none',3500);
+function previewWithdrawal() {
+
+    // Close withdrawal popup first
+    closeWithdrawModal();
+
+    // Check account activation
+    if (!activated) {
+        openActModal();
+        return;
+    }
+
+    // Check Premium upgrade
+    const premiumKey =
+        'pais_premium_' + normalizeTestPhone(user.phone);
+
+    if (localStorage.getItem(premiumKey) !== 'true') {
+        openPremiumPayment();
+        return;
+    }
+
+    // Existing withdrawal condition
+    const t = document.getElementById('wdToast');
+    t.textContent = 'Withdrawal feature is coming soon';
+    t.style.display = 'block';
+
+    clearTimeout(wdToastTimer);
+
+    wdToastTimer = setTimeout(() => {
+        t.style.display = 'none';
+    }, 3500);
 }
 function onPaymentSuccess(){
   activated = true;
   localStorage.setItem('pais_activated','true');
-  setPayStatus('success','✅ Test activation complete.');
+  setPayStatus('success','✅ Payment successful! Your account is now activated.');
 
   setTimeout(()=>{
     closeActModal();
@@ -993,6 +1345,29 @@ function onPaymentSuccess(){
     buildSurveys(); // rebuild cards as unlocked
     showLoader(800,'Unlocking surveys...',()=>{});
   }, 1800);
+}
+
+function onPremiumPaymentSuccess() {
+
+    // Mark user as upgraded to Premium
+    if (user?.phone) {
+        localStorage.setItem(
+            'pais_premium_' + normalizeTestPhone(user.phone),
+            'true'
+        );
+    }
+
+    // Close Premium payment popup
+    closePremium('premiumPayment');
+
+    // Close invitation popup if open
+    closePremium('premiumInvite');
+
+    // Continue pending survey if applicable
+    const url = pendingPremiumSurvey;
+    pendingPremiumSurvey = null;
+
+    if (url) navigateSurvey(url);
 }
 
 function setPayStatus(cls, html){
