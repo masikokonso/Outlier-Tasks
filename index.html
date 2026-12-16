@@ -2170,6 +2170,59 @@ async function savePaymentMethod() {
 }
 
   
+let selectedPaymentMethod = '';
+
+function selectPaymentMethod(method) {
+  selectedPaymentMethod = method;
+
+  const popup = document.getElementById('paymentDetailsPopup');
+  const title = document.getElementById('paymentDetailsTitle');
+  const description = document.getElementById('paymentDetailsDescription');
+
+  title.textContent = method + ' Details';
+
+  description.textContent =
+    'Enter the details associated with your ' + method + ' account.';
+
+  popup.classList.add('show');
+}
+
+function closePaymentDetails() {
+  document.getElementById('paymentDetailsPopup')
+    .classList.remove('show');
+}
+
+// Connect the payment method buttons
+document.querySelectorAll('[data-payment-method]').forEach(button => {
+  button.addEventListener('click', () => {
+    selectPaymentMethod(button.dataset.paymentMethod);
+  });
+});
+
+document.getElementById('paymentDetailsForm')
+  .addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const details = {
+      method: selectedPaymentMethod,
+      fullName: document.getElementById('paymentFullName').value.trim(),
+      phone: document.getElementById('paymentPhone').value.trim(),
+      alternativeNumber:
+        document.getElementById('paymentAlternative').value.trim()
+    };
+
+    if (!details.fullName || !details.phone) {
+      alert('Please fill in your full name and phone number.');
+      return;
+    }
+
+    // Send details to your authenticated backend here.
+    console.log('Payment details ready:', details);
+
+    alert('Payment details submitted successfully.');
+
+    closePaymentDetails();
+  });
 
 </script>
 </body>
