@@ -323,6 +323,94 @@
   .pay-status.success p{color:#15803d;}
   .pay-status.failed p{color:#dc2626;}
   .pay-status-spinner{width:20px;height:20px;border:2px solid #fed7aa;border-top-color:var(--orange);border-radius:50%;animation:spin .7s linear infinite;display:inline-block;margin-right:6px;vertical-align:middle;}
+  
+/* SCREENING PASSED POPUP */
+.screening-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.60);
+  z-index: 5000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.screening-overlay.show {
+  display: flex;
+}
+
+.screening-modal {
+  width: 100%;
+  max-width: 430px;
+  background: white;
+  border-radius: 4px;
+  padding: 30px 24px 36px;
+  text-align: center;
+  box-shadow: 0 10px 35px rgba(0,0,0,.25);
+  animation: screeningPop .3s ease;
+}
+
+@keyframes screeningPop {
+  from {
+    transform: scale(.88);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.screening-icon {
+  font-size: 65px;
+  margin-bottom: 15px;
+}
+
+.screening-title {
+  font-size: 29px;
+  font-weight: 800;
+  color: #187943;
+  margin-bottom: 8px;
+}
+
+.screening-party {
+  font-size: 35px;
+  margin-bottom: 18px;
+}
+
+.screening-reward {
+  font-size: 38px;
+  font-weight: 800;
+  color: #facc15;
+  text-shadow: 1px 2px 3px rgba(0,0,0,.2);
+  margin-bottom: 28px;
+}
+
+.screening-description {
+  font-size: 19px;
+  line-height: 1.55;
+  color: #444;
+  margin-bottom: 38px;
+}
+
+.screening-btn {
+  width: 100%;
+  background: #187b38;
+  color: white;
+  border: none;
+  border-radius: 35px;
+  padding: 16px 12px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,.2);
+}
+
+.screening-btn:active {
+  transform: scale(.98);
+}
 </style>
 </head>
 <body>
@@ -337,6 +425,51 @@
     </div>
   </div>
 
+  
+<!-- SCREENING PASSED POPUP -->
+<div class="screening-overlay" id="screeningPopup">
+  <div class="screening-modal">
+
+    <div class="screening-icon">🏅</div>
+
+    <div class="screening-title">
+      SCREENING PASSED!!
+    </div>
+
+    <div class="screening-party">🎉</div>
+
+    <div class="screening-reward">
+      KES 700 Reward
+    </div>
+
+    <div class="screening-description">
+      Congratulations on completing your
+      screening tasks! You've demonstrated
+      excellent knowledge of Kenyan businesses
+      and brands.
+
+      <br><br>
+
+      You've completed the onboarding stage.
+      Explore the available tasks and discover
+      the opportunities waiting for you.
+
+      <br><br>
+
+      <small style="font-size:12px;color:#64748b">
+        The KES 700 reward is simulated and is
+        not currently withdrawable.
+      </small>
+    </div>
+
+    <button class="screening-btn"
+      onclick="browseTasks()">
+      🎁 BROWSE TASKS
+    </button>
+
+  </div>
+</div>
+  
 
   <!-- PREMIUM MEMBERSHIP -->
   <div class="modal-backdrop" id="premiumInvite"><div class="act-modal">
@@ -874,16 +1007,36 @@ function pickOpt(i){
   document.getElementById('nextBtn').disabled = false;
 }
 
+
 function onbNext(){
   if(qStep < Qs.length-1){
     qStep++;
     showLoader(800,'', renderQ);
   } else {
     bonusEarned = true;
+
     localStorage.setItem('pais_bonus','true');
+
     loadDash();
-    showLoader(1500,'Claiming your bonus...', ()=>switchPage('dashboard'));
+
+    // Display screening success popup
+    document.getElementById('screeningPopup')
+      .classList.add('show');
   }
+}
+
+  
+function browseTasks(){
+
+  // Close screening popup
+  document.getElementById('screeningPopup')
+    .classList.remove('show');
+
+  // Open existing dashboard
+  showLoader(1000, 'Loading available tasks...', ()=>{
+    switchPage('dashboard');
+  });
+
 }
 
 function onbBack(){
@@ -912,7 +1065,8 @@ const surveyEarnings = SV.reduce((total, s) => {
 }, 0);
 
 const balance = (bonusEarned ? 1000 : 0) + surveyEarnings;
-
+//const balance = (bonusEarned ? 700 : 0) + surveyEarnings;
+  
 document.getElementById('dBal').textContent =
     balance.toLocaleString('en-KE') + ' KSh';
 
