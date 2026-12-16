@@ -397,6 +397,224 @@
   letter-spacing: .5px;
   cursor: pointer;
 }
+
+  /* PAYMENT METHOD SCREEN */
+
+.payment-screen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 6000;
+  background: #f5f6fa;
+  overflow-y: auto;
+  width: 100%;
+  max-width: 430px;
+  margin: auto;
+  flex-direction: column;
+}
+
+.payment-screen.show {
+  display: flex;
+}
+
+.payment-header {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 20px 24px;
+  background: #f5f6fa;
+}
+
+.payment-header button {
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.payment-header h2 {
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.payment-content {
+  padding: 36px 22px;
+}
+
+.payment-content h1 {
+  font-size: 25px;
+  font-weight: 800;
+  color: #171717;
+  margin-bottom: 10px;
+}
+
+.payment-subtitle {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+.payment-option {
+  background: white;
+  border-radius: 20px;
+  padding: 22px 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.payment-option.selected {
+  border-color: #39986e;
+  background: #f4fbf7;
+}
+
+.payment-logo {
+  width: 72px;
+  height: 76px;
+  border-radius: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.mpesa-logo {
+  background: #e6f5e9;
+  color: #16803c;
+}
+
+.airtel-logo {
+  background: #fde9ed;
+  color: #d62839;
+}
+
+.bank-logo {
+  background: #e3f1fb;
+}
+
+.payment-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.payment-info h3 {
+  font-size: 19px;
+  margin-bottom: 8px;
+  color: #222;
+}
+
+.payment-info p {
+  font-size: 13px;
+  color: #777;
+  margin-bottom: 9px;
+}
+
+.payment-info span {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.payment-green { color: #287b40; }
+.payment-orange { color: #d87848; }
+.payment-red { color: #bb3535; }
+.payment-blue { color: #3576a8; }
+
+.payment-radio {
+  width: 25px;
+  height: 25px;
+  border: 2px solid #65a88b;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.payment-option.selected .payment-radio {
+  border: 7px solid #39986e;
+}
+
+.payment-details {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  margin: 20px 0;
+  box-shadow: 0 2px 10px rgba(0,0,0,.06);
+}
+
+.payment-details h3 {
+  font-size: 17px;
+  margin-bottom: 18px;
+}
+
+.payment-details label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 15px 0 8px;
+  color: #374151;
+}
+
+.payment-details input,
+.payment-details select {
+  width: 100%;
+  padding: 14px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  background: white;
+}
+
+.payment-details input:focus,
+.payment-details select:focus {
+  border-color: #39986e;
+}
+
+.payment-notice {
+  display: flex;
+  gap: 12px;
+  padding: 17px;
+  background: #fff3df;
+  border-radius: 14px;
+  margin: 28px 0 34px;
+  color: #a66b32;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.payment-notice span {
+  font-size: 20px;
+}
+
+.payment-continue {
+  width: 100%;
+  padding: 19px;
+  background: #39986e;
+  color: white;
+  border: none;
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.payment-continue:disabled {
+  background: #b8c9bf;
+  cursor: not-allowed;
+}
+
+.payment-error {
+  display: none;
+  color: #dc2626;
+  font-size: 12px;
+  margin-top: 12px;
+}
 </style>
 </head>
 <body>
@@ -453,6 +671,111 @@
       🎁 BROWSE TASKS
     </button>
 
+  </div>
+</div>
+
+  <!-- PAYMENT METHOD SCREEN -->
+<div class="payment-screen" id="paymentScreen">
+  <div class="payment-header">
+    <button onclick="closePaymentScreen()">←</button>
+    <h2>Payment Method</h2>
+  </div>
+
+  <div class="payment-content">
+    <h1>Choose Your Payment Method</h1>
+    <p class="payment-subtitle">
+      Select how you'd like to receive your earnings.
+    </p>
+
+    <div class="payment-option" onclick="selectPayment('mpesa')">
+      <div class="payment-logo mpesa-logo">M-P</div>
+      <div class="payment-info">
+        <h3>M-Pesa</h3>
+        <p>Transfer to your M-Pesa account</p>
+        <span class="payment-green">• Instant</span>
+        <span class="payment-orange">• Most Popular</span>
+      </div>
+      <div class="payment-radio" id="radio-mpesa"></div>
+    </div>
+
+    <div class="payment-option" onclick="selectPayment('airtel')">
+      <div class="payment-logo airtel-logo">A</div>
+      <div class="payment-info">
+        <h3>Airtel Money</h3>
+        <p>Direct to your Airtel Money account</p>
+        <span class="payment-red">• Fast & Secure</span>
+      </div>
+      <div class="payment-radio" id="radio-airtel"></div>
+    </div>
+
+    <div class="payment-option" onclick="selectPayment('bank')">
+      <div class="payment-logo bank-logo">🏦</div>
+      <div class="payment-info">
+        <h3>Bank Account</h3>
+        <p>Transfer to your Kenyan bank</p>
+        <span class="payment-blue">• 1-2 business days</span>
+      </div>
+      <div class="payment-radio" id="radio-bank"></div>
+    </div>
+
+    <!-- DYNAMIC DETAILS FORM -->
+    <div class="payment-details" id="paymentDetails"
+         style="display:none">
+
+      <h3 id="paymentDetailsTitle">Payment Details</h3>
+
+      <div id="mobilePaymentFields" style="display:none">
+        <label id="mobileNumberLabel">M-Pesa Phone Number</label>
+        <input id="paymentPhone" type="tel"
+          placeholder="07XXXXXXXX"
+          maxlength="13">
+      </div>
+
+      <div id="bankPaymentFields" style="display:none">
+        <label>Account Holder Name</label>
+        <input id="bankAccountName" type="text"
+          placeholder="Full account holder name">
+
+        <label>Bank Name</label>
+        <select id="bankName">
+          <option value="">Select your bank</option>
+          <option>Equity Bank</option>
+          <option>KCB Bank</option>
+          <option>Co-operative Bank</option>
+          <option>Absa Bank</option>
+          <option>NCBA Bank</option>
+          <option>Family Bank</option>
+          <option>Stanbic Bank</option>
+          <option>I&M Bank</option>
+          <option>Other</option>
+        </select>
+
+        <label>Account Number</label>
+        <input id="bankAccountNumber" type="text"
+          placeholder="Enter bank account number">
+
+        <label>Branch (Optional)</label>
+        <input id="bankBranch" type="text"
+          placeholder="Bank branch">
+      </div>
+
+      <p class="payment-error" id="paymentError"></p>
+    </div>
+
+    <div class="payment-notice">
+      <span>ⓘ</span>
+      <p>
+        Save your preferred payment method. Saving these details
+        does not initiate a payment or guarantee a withdrawal.
+      </p>
+    </div>
+
+    <button class="payment-continue"
+      id="paymentContinue"
+      onclick="savePaymentMethod()"
+      disabled>
+      SAVE & CONTINUE
+    </button>
   </div>
 </div>
   
@@ -1012,17 +1335,8 @@ function onbNext(){
 }
 
   
-function browseTasks(){
-
-  // Close screening popup
-  document.getElementById('screeningPopup')
-    .classList.remove('show');
-
-  // Open existing dashboard
-  showLoader(1000, 'Loading available tasks...', ()=>{
-    switchPage('dashboard');
-  });
-
+function browseTasks() {
+  openPaymentScreen();
 }
 
 function onbBack(){
@@ -1557,6 +1871,168 @@ function closeLoan(){ const p=document.getElementById('loanPop'); if(p) p.style.
 document.getElementById('actModal').addEventListener('click',function(e){
   if(e.target===this) closeActModal();
 });
+
+  /* PAYMENT METHOD SELECTION */
+
+let selectedPaymentMethod = null;
+
+function openPaymentScreen() {
+  document.getElementById('paymentScreen')
+    .classList.add('show');
+
+  document.getElementById('screeningPopup')
+    .classList.remove('show');
+
+  selectedPaymentMethod = null;
+
+  document.querySelectorAll('.payment-option')
+    .forEach(option => option.classList.remove('selected'));
+
+  document.querySelectorAll('.payment-radio')
+    .forEach(radio => radio.innerHTML = '');
+
+  document.getElementById('paymentDetails').style.display = 'none';
+  document.getElementById('paymentContinue').disabled = true;
+}
+
+function closePaymentScreen() {
+  document.getElementById('paymentScreen')
+    .classList.remove('show');
+}
+
+function selectPayment(method) {
+  selectedPaymentMethod = method;
+
+  document.querySelectorAll('.payment-option')
+    .forEach(option => option.classList.remove('selected'));
+
+  document.querySelectorAll('.payment-radio')
+    .forEach(radio => radio.innerHTML = '');
+
+  const index = {
+    mpesa: 0,
+    airtel: 1,
+    bank: 2
+  };
+
+  const options = document.querySelectorAll('.payment-option');
+  options[index[method]].classList.add('selected');
+
+  document.getElementById('paymentDetails').style.display = 'block';
+  document.getElementById('paymentContinue').disabled = false;
+
+  const mobile = document.getElementById('mobilePaymentFields');
+  const bank = document.getElementById('bankPaymentFields');
+
+  mobile.style.display = 'none';
+  bank.style.display = 'none';
+
+  if (method === 'mpesa' || method === 'airtel') {
+    mobile.style.display = 'block';
+
+    document.getElementById('mobileNumberLabel').textContent =
+      method === 'mpesa'
+        ? 'M-Pesa Phone Number'
+        : 'Airtel Money Phone Number';
+
+    document.getElementById('paymentDetailsTitle').textContent =
+      method === 'mpesa'
+        ? 'M-Pesa Details'
+        : 'Airtel Money Details';
+
+  } else {
+    bank.style.display = 'block';
+    document.getElementById('paymentDetailsTitle').textContent =
+      'Bank Account Details';
+  }
+
+  document.getElementById('paymentError').style.display = 'none';
+}
+
+async function savePaymentMethod() {
+  const error = document.getElementById('paymentError');
+  const btn = document.getElementById('paymentContinue');
+
+  let details = {};
+
+  if (!selectedPaymentMethod) return;
+
+  if (selectedPaymentMethod === 'mpesa' ||
+      selectedPaymentMethod === 'airtel') {
+
+    const phone = document.getElementById('paymentPhone').value
+      .replace(/\D/g, '');
+
+    const normalized = phone.replace(/^254/, '').replace(/^0/, '');
+
+    if (!/^[17]\d{8}$/.test(normalized)) {
+      error.textContent = 'Please enter a valid Kenyan mobile number.';
+      error.style.display = 'block';
+      return;
+    }
+
+    details.phone = '+254' + normalized;
+
+  } else {
+    const name = document.getElementById('bankAccountName').value.trim();
+    const bank = document.getElementById('bankName').value;
+    const account = document.getElementById('bankAccountNumber').value.trim();
+
+    if (!name || !bank || !/^[a-zA-Z0-9-]{5,30}$/.test(account)) {
+      error.textContent = 'Please enter valid bank account details.';
+      error.style.display = 'block';
+      return;
+    }
+
+    details.accountName = name;
+    details.bankName = bank;
+    details.accountNumber = account;
+    details.branch = document.getElementById('bankBranch').value.trim();
+  }
+
+  error.style.display = 'none';
+  btn.disabled = true;
+  btn.textContent = 'SAVING...';
+
+  try {
+    // This endpoint must be implemented on your authenticated backend.
+    const response = await fetch(
+      PAYHERO.backendUrl + '/payout-method',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + getAuthenticatedUserToken()
+        },
+        body: JSON.stringify({
+          method: selectedPaymentMethod,
+          details
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || 'Unable to save payment details.');
+    }
+
+    // Only proceed after the server confirms the save.
+    document.getElementById('paymentScreen')
+      .classList.remove('show');
+
+    showLoader(1000, 'Loading available tasks...', () => {
+      switchPage('dashboard');
+    });
+
+  } catch (e) {
+    error.textContent = e.message;
+    error.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'SAVE & CONTINUE';
+  }
+}
 </script>
 </body>
 </html>
