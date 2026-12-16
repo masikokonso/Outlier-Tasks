@@ -525,7 +525,7 @@
       <div class="wbonus-card">
         <div class="wbc-left">
           <h2>Welcome Bonus</h2>
-          <p>Complete 5 quick questions to unlock</p>
+          <p>Complete 10 quick questions to unlock</p>
           <div class="prog-labels">
             <span id="qLabel">Question 1/5</span>
             <span id="qPct">20%</span>
@@ -662,29 +662,50 @@ let activated   = false;
 let tickerTimer = null;
 let pollTimer   = null;
 
+
 /* ═══════════════════════════════════════════════
    ONBOARDING QUESTIONS
 ═══════════════════════════════════════════════ */
 const Qs = [
   {
-    q:'What is your age group?',
-    opts:['18–24 years','25–34 years','35–44 years','45–54 years','55+ years']
+    q:'Kenyan Banking: Which of these Kenyan banks is known for its KCB M-Pesa partnership?',
+    opts:['Equity Bank','Cooperative Bank','KCB Bank','Absa Bank']
   },
   {
-    q:'What is your gender?',
-    opts:['Male','Female','Prefer not to say']
+    q:'Telecommunications: Which is Safaricom’s most popular mobile money service?',
+    opts:['Airtel Money','M-Pesa','H-Kash','Equity Easy Banking']
   },
   {
-    q:'How do you primarily access the internet?',
-    opts:['Smartphone only','Laptop / Desktop','Both phone & laptop','Tablet','Smart TV']
+    q:'Consumer Goods: Which of these companies is a major manufacturer of cooking oil and hygiene products in Kenya?',
+    opts:['Brookside Dairy','Bidco Africa','East African Breweries','Kenchic Industries']
   },
   {
-    q:'What is your employment status?',
-    opts:['Employed (full-time)','Employed (part-time)','Self-employed','Student','Unemployed']
+    q:'Financial Services: What is the primary service offered by M-Shwari?',
+    opts:['Mobile gaming','Savings and loans','Insurance services','Online shopping']
   },
   {
-    q:'What is your monthly income range?',
-    opts:['Below KSh 10,000','KSh 10,000 – 30,000','KSh 30,000 – 60,000','Above KSh 60,000']
+    q:'Retail Sector: Which supermarket chain is known for its "Tuskys" brand in Kenya?',
+    opts:['Uchumi Supermarkets','Naivas Limited','Tuskys Limited','Quick Mart']
+  },
+  {
+    q:'Manufacturing: Which company produces the "Dettol" and "Mortein" brands in Kenya?',
+    opts:['Bidco Africa','PZ Cussons','Unilever Kenya','Johnson & Johnson']
+  },
+  {
+    q:'Agriculture: What is Kenya’s leading export crop?',
+    opts:['Maize','Tea','Coffee','Flowers']
+  },
+  {
+    q:'Technology: Which Kenyan tech company developed the "Lipa Na M-Pesa" service?',
+    opts:['Safaricom','Copia Kenya','Twiga Foods','Sendy Limited']
+  },
+  {
+    q:'Healthcare: Which Kenyan health provider is known for its affordable healthcare services?',
+    opts:['AAR Hospital','AMREF Healthcare','MP Shah Hospital','Kenyatta National Hospital']
+  },
+  {
+    q:'Energy Sector: Which company is Kenya’s main electricity distributor?',
+    opts:['Kenya Power','KenGen','KETRACO','Rural Electrification Authority']
   }
 ];
 
