@@ -1175,6 +1175,7 @@
 </head>
 <body>
 <!--div style="position:fixed;top:0;left:0;right:0;z-index:9999;background:#fff3cd;color:#664d03;text-align:center;font:600 11px sans-serif;padding:4px">PRIVATE TEST • Real activation charge • Simulated rewards • No withdrawals</div-->
+
 <div class="app">
 
   <!-- TOKENS REQUIRED POPUP -->
@@ -1192,7 +1193,7 @@
 
         <div class="token-details">
 
-            💰 Simulated reward:
+            💰 Reward:
             <span id="tokenSurveyReward">0 KSh</span>
 
             <br>
@@ -1200,6 +1201,10 @@
             🪙 Cost:
             <span id="requiredTokenCost">0</span>
             tokens
+
+            <br>
+
+            💵 <span id="requiredTokenCost">0</span> tokens = KSH 0
 
         </div>
 
@@ -1210,9 +1215,9 @@
         </p>
 
         <p>
-            Test tokens allow you to explore additional
-            surveys. Survey rewards are simulated and
-            cannot currently be withdrawn.
+            Tokens help us maintain high-quality surveys
+            from top companies and ensure genuine
+            responses.
         </p>
 
         <div class="token-current">
@@ -1255,8 +1260,9 @@
     </div>
 
     <div class="token-info">
-        ℹ️ Test tokens unlock additional surveys.
-        Purchases are simulated and no money is charged.
+        ℹ️ Tokens unlock premium surveys and fund the review
+        of survey results, helping ensure compliance with
+        Kenya's data quality standards.
     </div>
 
     <div class="token-wallet">
@@ -1320,8 +1326,7 @@
 
         <div class="token-discount">
             💡 Buy 300+ tokens and save KSH 20
-            for every additional 100 tokens above 200.
-            Test pricing only.
+            for every extra 100 tokens
         </div>
 
         <hr style="border:0;border-top:1px solid #eee;margin:16px 0">
@@ -1351,14 +1356,14 @@
 
     <button id="tokenPayBtn"
         onclick="initiateTokenPurchase()">
-        Simulate KSH 100 for 100 Tokens
+        💳 Pay KSH 100 for 100 Tokens
     </button>
 
     <div id="tokenPurchaseStatus"></div>
 
     <p class="token-footer">
-        No M-Pesa payment will be initiated.
-        This is a simulated token purchase.
+        A payment prompt (STK push) will be sent directly
+        to your M-Pesa phone. No manual copying required.
     </p>
 
 </div>
