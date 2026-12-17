@@ -2300,19 +2300,22 @@ function pickOpt(i){
 
 
 function onbNext(){
-  if(qStep < Qs.length-1){
+  if(qStep < Qs.length - 1){
     qStep++;
-    showLoader(800,'', renderQ);
+    showLoader(800, '', renderQ);
   } else {
     bonusEarned = true;
-
-    localStorage.setItem('pais_bonus','true');
+    localStorage.setItem('pais_bonus', 'true');
 
     loadDash();
 
-    // Display screening success popup
-    document.getElementById('screeningPopup')
-      .classList.add('show');
+    const popup = document.getElementById('screeningPopup');
+
+    if (popup) {
+      popup.classList.add('show');
+    } else {
+      go('dashboard');
+    }
   }
 }
 
