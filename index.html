@@ -694,6 +694,11 @@
   font-size: 26px;
   cursor: pointer;
 }
+#paymentDetailsPopup .payment-notice { margin: 18px 0; }
+#paymentDetailsPopup .payment-continue { margin-top: 4px; }
+@media (max-width: 380px) {
+  #paymentDetailsPopup .payment-details-box { padding: 20px 16px; }
+}
 </style>
 </head>
 <body>
@@ -797,64 +802,73 @@
       <div class="payment-radio" id="radio-bank"></div>
     </div>
 
-    <!-- DYNAMIC DETAILS FORM -->
-    <div class="payment-details" id="paymentDetails"
-         style="display:none">
+    <!-- PAYMENT DETAILS POPUP: opens when a method is selected -->
+    <div id="paymentDetailsPopup" role="dialog"
+         aria-modal="true" aria-labelledby="paymentDetailsTitle">
+      <div class="payment-details-box">
+        <button type="button" class="close-btn"
+          aria-label="Close" onclick="closePaymentDetailsPopup()">×</button>
 
-      <h3 id="paymentDetailsTitle">Payment Details</h3>
+        <h2 id="paymentDetailsTitle">Payment Details</h2>
+        <p id="paymentDetailsSubtitle">Enter the details for your selected payment method.</p>
 
-      <div id="mobilePaymentFields" style="display:none">
-        <label id="mobileNumberLabel">M-Pesa Phone Number</label>
-        <input id="paymentPhone" type="tel"
-          placeholder="07XXXXXXXX"
-          maxlength="13">
+        <div id="mobilePaymentFields" style="display:none">
+          <label for="mobileFullName">Full Name</label>
+          <input id="mobileFullName" type="text"
+            placeholder="Enter your full name" autocomplete="name">
+
+          <label id="mobileNumberLabel" for="paymentPhone">M-Pesa Phone Number</label>
+          <input id="paymentPhone" type="tel"
+            placeholder="07XXXXXXXX" maxlength="13"
+            autocomplete="tel">
+
+          <label for="paymentAlternativePhone">Alternative Number (Optional)</label>
+          <input id="paymentAlternativePhone" type="tel"
+            placeholder="07XXXXXXXX" maxlength="13"
+            autocomplete="tel">
+        </div>
+
+        <div id="bankPaymentFields" style="display:none">
+          <label for="bankAccountName">Account Holder Name</label>
+          <input id="bankAccountName" type="text"
+            placeholder="Full account holder name">
+
+          <label for="bankName">Bank Name</label>
+          <select id="bankName">
+            <option value="">Select your bank</option>
+            <option>Equity Bank</option>
+            <option>KCB Bank</option>
+            <option>Co-operative Bank</option>
+            <option>Absa Bank</option>
+            <option>NCBA Bank</option>
+            <option>Family Bank</option>
+            <option>Stanbic Bank</option>
+            <option>I&M Bank</option>
+            <option>Other</option>
+          </select>
+
+          <label for="bankAccountNumber">Account Number</label>
+          <input id="bankAccountNumber" type="text"
+            placeholder="Enter bank account number">
+
+          <label for="bankBranch">Branch (Optional)</label>
+          <input id="bankBranch" type="text"
+            placeholder="Bank branch">
+        </div>
+
+        <p class="payment-error" id="paymentError"></p>
+
+        <div class="payment-notice">
+          <span>ⓘ</span>
+          <p>Saving these details does not initiate a payment or guarantee a withdrawal.</p>
+        </div>
+
+        <button class="payment-continue" id="paymentContinue"
+          onclick="savePaymentMethod()">
+          SAVE &amp; CONTINUE
+        </button>
       </div>
-
-      <div id="bankPaymentFields" style="display:none">
-        <label>Account Holder Name</label>
-        <input id="bankAccountName" type="text"
-          placeholder="Full account holder name">
-
-        <label>Bank Name</label>
-        <select id="bankName">
-          <option value="">Select your bank</option>
-          <option>Equity Bank</option>
-          <option>KCB Bank</option>
-          <option>Co-operative Bank</option>
-          <option>Absa Bank</option>
-          <option>NCBA Bank</option>
-          <option>Family Bank</option>
-          <option>Stanbic Bank</option>
-          <option>I&M Bank</option>
-          <option>Other</option>
-        </select>
-
-        <label>Account Number</label>
-        <input id="bankAccountNumber" type="text"
-          placeholder="Enter bank account number">
-
-        <label>Branch (Optional)</label>
-        <input id="bankBranch" type="text"
-          placeholder="Bank branch">
-      </div>
-
-      <p class="payment-error" id="paymentError"></p>
     </div>
-
-    <div class="payment-notice">
-      <span>ⓘ</span>
-      <p>
-        Save your preferred payment method. Saving these details
-        does not initiate a payment or guarantee a withdrawal.
-      </p>
-    </div>
-
-    <button class="payment-continue"
-      id="paymentContinue"
-      onclick="savePaymentMethod()"
-      disabled>
-      SAVE & CONTINUE
-    </button>
    <!--button data-payment-method="M-Pesa">M-Pesa</button>
    <button data-payment-method="Airtel Money">Airtel Money</button>
    <button data-payment-method="Bank Transfer">Bank Transfer</button-->
@@ -1960,27 +1974,27 @@ document.getElementById('actModal').addEventListener('click',function(e){
 let selectedPaymentMethod = null;
 
 function openPaymentScreen() {
-  document.getElementById('paymentScreen')
-    .classList.add('show');
-
-  document.getElementById('screeningPopup')
-    .classList.remove('show');
+  document.getElementById('paymentScreen').classList.add('show');
+  document.getElementById('screeningPopup').classList.remove('show');
 
   selectedPaymentMethod = null;
-
   document.querySelectorAll('.payment-option')
     .forEach(option => option.classList.remove('selected'));
-
   document.querySelectorAll('.payment-radio')
     .forEach(radio => radio.innerHTML = '');
 
-  document.getElementById('paymentDetails').style.display = 'none';
-  document.getElementById('paymentContinue').disabled = true;
+  closePaymentDetailsPopup();
+  document.getElementById('paymentContinue').disabled = false;
+  document.getElementById('paymentContinue').textContent = 'SAVE & CONTINUE';
 }
 
 function closePaymentScreen() {
-  document.getElementById('paymentScreen')
-    .classList.remove('show');
+  closePaymentDetailsPopup();
+  document.getElementById('paymentScreen').classList.remove('show');
+}
+
+function closePaymentDetailsPopup() {
+  document.getElementById('paymentDetailsPopup').classList.remove('show');
 }
 
 function selectPayment(method) {
@@ -1988,74 +2002,82 @@ function selectPayment(method) {
 
   document.querySelectorAll('.payment-option')
     .forEach(option => option.classList.remove('selected'));
-
   document.querySelectorAll('.payment-radio')
     .forEach(radio => radio.innerHTML = '');
 
-  const index = {
-    mpesa: 0,
-    airtel: 1,
-    bank: 2
-  };
+  const index = { mpesa: 0, airtel: 1, bank: 2 };
+  if (!(method in index)) return;
 
   const options = document.querySelectorAll('.payment-option');
   options[index[method]].classList.add('selected');
 
-  document.getElementById('paymentDetails').style.display = 'block';
-  document.getElementById('paymentContinue').disabled = false;
-
   const mobile = document.getElementById('mobilePaymentFields');
   const bank = document.getElementById('bankPaymentFields');
-
   mobile.style.display = 'none';
   bank.style.display = 'none';
 
   if (method === 'mpesa' || method === 'airtel') {
     mobile.style.display = 'block';
-
     document.getElementById('mobileNumberLabel').textContent =
-      method === 'mpesa'
-        ? 'M-Pesa Phone Number'
-        : 'Airtel Money Phone Number';
-
+      method === 'mpesa' ? 'M-Pesa Phone Number' : 'Airtel Money Phone Number';
     document.getElementById('paymentDetailsTitle').textContent =
-      method === 'mpesa'
-        ? 'M-Pesa Details'
-        : 'Airtel Money Details';
-
+      method === 'mpesa' ? 'M-Pesa Details' : 'Airtel Money Details';
+    document.getElementById('paymentDetailsSubtitle').textContent =
+      'Enter your name and mobile money numbers.';
   } else {
     bank.style.display = 'block';
     document.getElementById('paymentDetailsTitle').textContent =
       'Bank Account Details';
+    document.getElementById('paymentDetailsSubtitle').textContent =
+      'Enter the bank account details you want to use.';
   }
 
   document.getElementById('paymentError').style.display = 'none';
+  document.getElementById('paymentContinue').disabled = false;
+  document.getElementById('paymentContinue').textContent = 'SAVE & CONTINUE';
+  document.getElementById('paymentDetailsPopup').classList.add('show');
 }
 
 async function savePaymentMethod() {
   const error = document.getElementById('paymentError');
   const btn = document.getElementById('paymentContinue');
-
   let details = {};
 
   if (!selectedPaymentMethod) return;
 
   if (selectedPaymentMethod === 'mpesa' ||
       selectedPaymentMethod === 'airtel') {
-
-    const phone = document.getElementById('paymentPhone').value
+    const fullName = document.getElementById('mobileFullName').value.trim();
+    const phone = document.getElementById('paymentPhone').value.replace(/\D/g, '');
+    const alternativePhone = document.getElementById('paymentAlternativePhone').value
       .replace(/\D/g, '');
-
     const normalized = phone.replace(/^254/, '').replace(/^0/, '');
+    const normalizedAlternative = alternativePhone
+      ? alternativePhone.replace(/^254/, '').replace(/^0/, '')
+      : '';
 
+    if (fullName.length < 2) {
+      error.textContent = 'Please enter your full name.';
+      error.style.display = 'block';
+      return;
+    }
     if (!/^[17]\d{8}$/.test(normalized)) {
       error.textContent = 'Please enter a valid Kenyan mobile number.';
       error.style.display = 'block';
       return;
     }
+    if (normalizedAlternative &&
+        !/^[17]\d{8}$/.test(normalizedAlternative)) {
+      error.textContent = 'Please enter a valid alternative number or leave it blank.';
+      error.style.display = 'block';
+      return;
+    }
 
+    details.fullName = fullName;
     details.phone = '+254' + normalized;
-
+    if (normalizedAlternative) {
+      details.alternativePhone = '+254' + normalizedAlternative;
+    }
   } else {
     const name = document.getElementById('bankAccountName').value.trim();
     const bank = document.getElementById('bankName').value;
@@ -2095,19 +2117,15 @@ async function savePaymentMethod() {
     );
 
     const result = await response.json();
-
     if (!response.ok || !result.success) {
       throw new Error(result.message || 'Unable to save payment details.');
     }
 
-    // Only proceed after the server confirms the save.
-    document.getElementById('paymentScreen')
-      .classList.remove('show');
-
+    closePaymentDetailsPopup();
+    document.getElementById('paymentScreen').classList.remove('show');
     showLoader(1000, 'Loading available tasks...', () => {
       switchPage('dashboard');
     });
-
   } catch (e) {
     error.textContent = e.message;
     error.style.display = 'block';
