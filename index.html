@@ -710,11 +710,504 @@
 .free-survey-actions button{border:0;background:transparent;color:#399a83;font:800 14px inherit;letter-spacing:1px;padding:8px 0;cursor:pointer}
 .free-survey-actions .primary{font-weight:900}
 
+  /* TOKEN BALANCE */
+
+.token-balance-btn {
+    background: rgba(255,255,255,.2);
+    border: 0;
+    border-radius: 8px;
+    padding: 8px 14px;
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+/* TOKENS REQUIRED POPUP */
+
+.token-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.65);
+    z-index: 100600;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.token-overlay.show {
+    display: flex;
+}
+
+.token-modal {
+    background: white;
+    width: 100%;
+    max-width: 390px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 20px;
+    padding: 24px;
+    color: #333;
+}
+
+.token-modal h2 {
+    text-align: center;
+    color: #b91c1c;
+    font-size: 22px;
+    margin-bottom: 22px;
+}
+
+.token-modal p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.token-details {
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.token-current {
+    background: #e8f5e9;
+    padding: 15px;
+    text-align: center;
+    font-weight: 800;
+    color: #1b5e20;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.token-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.token-actions button {
+    flex: 1;
+    border: none;
+    border-radius: 10px;
+    padding: 15px 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.token-cancel {
+    background: #e5e7eb;
+    color: #333;
+}
+
+.token-purchase {
+    background: #1b5e20;
+    color: white;
+}
+
+/* BUY TOKENS PAGE */
+
+.buy-tokens-page {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: 430px;
+    margin: auto;
+    background: #f5f7f9;
+    z-index: 100700;
+    overflow-y: auto;
+    display: none;
+    padding: 16px;
+}
+
+.buy-tokens-page.show {
+    display: block;
+}
+
+.token-page-header {
+    text-align: center;
+    position: relative;
+    padding: 12px 0 20px;
+}
+
+.token-page-header h2 {
+    color: #1b5e20;
+    font-size: 24px;
+}
+
+.token-page-header p {
+    color: #666;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.token-back {
+    position: absolute;
+    left: 0;
+    top: 12px;
+    background: transparent;
+    border: 0;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.token-info {
+    background: #e3f2fd;
+    border: 1px solid #bbdefb;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 13px;
+    color: #17456b;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.token-wallet {
+    background: #e8f5e9;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    color: #1b5e20;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+.token-selection-card {
+    background: white;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.08);
+}
+
+.token-selection-card h3 {
+    color: #1b5e20;
+    font-size: 16px;
+    margin-bottom: 16px;
+}
+
+.token-counter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 20px 0;
+}
+
+.token-counter button {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #1b5e20;
+    color: white;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.token-counter button:first-child {
+    background: #e8f5e9;
+    color: #1b5e20;
+}
+
+.token-number {
+    font-size: 30px;
+    font-weight: 800;
+}
+
+#tokenSlider {
+    width: 100%;
+    accent-color: #1b5e20;
+}
+
+.token-range {
+    display: flex;
+    justify-content: space-between;
+    color: #888;
+    font-size: 12px;
+    margin-bottom: 22px;
+}
+
+.token-quick-select {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+}
+
+.token-quick-select button {
+    border: none;
+    background: #e5e7eb;
+    border-radius: 24px;
+    padding: 10px 15px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.token-discount {
+    color: #b45309;
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 18px 0;
+}
+
+.token-custom-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.token-custom-row input {
+    width: 100%;
+    min-width: 0;
+    background: #f3f4f6;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 16px;
+}
+
+.token-custom-row button {
+    background: #1b5e20;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.token-total {
+    display: flex;
+    justify-content: space-between;
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    color: #c2410c;
+    border-radius: 12px;
+    padding: 18px 14px;
+    margin: 16px 0;
+    font-weight: 800;
+}
+
+#tokenPayBtn {
+    width: 100%;
+    background: #1b5e20;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 16px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+#tokenPurchaseStatus {
+    text-align: center;
+    color: #1b5e20;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.token-footer {
+    font-size: 12px;
+    color: #666;
+    text-align: center;
+    line-height: 1.5;
+    margin-top: 14px;
+}
+
 </style>
 </head>
 <body>
 <!--div style="position:fixed;top:0;left:0;right:0;z-index:9999;background:#fff3cd;color:#664d03;text-align:center;font:600 11px sans-serif;padding:4px">PRIVATE TEST • Real activation charge • Simulated rewards • No withdrawals</div-->
 <div class="app">
+
+  <!-- TOKENS REQUIRED POPUP -->
+
+<div class="token-overlay" id="tokensRequiredModal">
+    <div class="token-modal">
+
+        <h2>🔒 Tokens Required</h2>
+
+        <p>
+            This survey requires
+            <strong id="requiredTokens">120</strong>
+            tokens to access.
+        </p>
+
+        <div class="token-details">
+
+            💰 Simulated reward:
+            <span id="tokenSurveyReward">0 KSh</span>
+
+            <br>
+
+            🪙 Cost:
+            <span id="requiredTokenCost">120</span>
+            tokens
+
+        </div>
+
+        <p>
+            ⚠️ You need
+            <strong id="missingTokens">120</strong>
+            more token(s) to unlock this survey.
+        </p>
+
+        <p>
+            Test tokens allow you to explore additional
+            surveys. Survey rewards are simulated and
+            cannot currently be withdrawn.
+        </p>
+
+        <div class="token-current">
+            Your current tokens:
+            🪙 <span class="tokenBalance">0</span>
+        </div>
+
+        <div class="token-actions">
+
+            <button class="token-cancel"
+                onclick="closeTokensRequired()">
+                Cancel
+            </button>
+
+            <button class="token-purchase"
+                onclick="openBuyTokens()">
+                Purchase Tokens
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+  <!-- BUY TOKENS PAGE -->
+
+<div class="buy-tokens-page" id="buyTokensPage">
+
+    <div class="token-page-header">
+
+        <button class="token-back"
+            onclick="closeBuyTokens()">
+            ←
+        </button>
+
+        <h2>🪙 Buy Tokens</h2>
+
+        <p>Choose how many tokens you need</p>
+
+    </div>
+
+    <div class="token-info">
+        ℹ️ Test tokens unlock additional surveys.
+        Purchases are simulated and no money is charged.
+    </div>
+
+    <div class="token-wallet">
+        <span>Your Balance</span>
+
+        <span>
+            🪙 <span class="tokenBalance">0</span>
+        </span>
+    </div>
+
+    <div class="token-selection-card">
+
+        <h3>Select Token Amount</h3>
+
+        <div class="token-counter">
+
+            <button onclick="changeTokenAmount(-100)">
+                −
+            </button>
+
+            <div class="token-number">
+                🪙 <span id="selectedTokenAmount">100</span>
+            </div>
+
+            <button onclick="changeTokenAmount(100)">
+                +
+            </button>
+
+        </div>
+
+        <input type="range"
+            id="tokenSlider"
+            min="100"
+            max="10000"
+            step="1"
+            value="100"
+            oninput="selectTokenAmount(this.value)">
+
+        <div class="token-range">
+            <span>100</span>
+            <span>10,000</span>
+        </div>
+
+        <strong>Quick Select</strong>
+
+        <div class="token-quick-select">
+
+            <button onclick="selectTokenAmount(100)">100</button>
+
+            <button onclick="selectTokenAmount(500)">500</button>
+
+            <button onclick="selectTokenAmount(1000)">1,000</button>
+
+            <button onclick="selectTokenAmount(2500)">2,500</button>
+
+            <button onclick="selectTokenAmount(5000)">5,000</button>
+
+            <button onclick="selectTokenAmount(10000)">10,000</button>
+
+        </div>
+
+        <div class="token-discount">
+            💡 Buy 300+ tokens and save KSH 20
+            for every additional 100 tokens above 200.
+            Test pricing only.
+        </div>
+
+        <hr style="border:0;border-top:1px solid #eee;margin:16px 0">
+
+        <strong>Or Enter Custom Amount</strong>
+
+        <div class="token-custom-row">
+
+            <input type="number"
+                id="customTokens"
+                min="100"
+                max="10000"
+                placeholder="e.g. 750">
+
+            <button onclick="applyCustomTokens()">
+                Apply
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="token-total">
+        <span>💰 Total Cost</span>
+        <span id="totalTokenCost">KSH 100</span>
+    </div>
+
+    <button id="tokenPayBtn"
+        onclick="initiateTokenPurchase()">
+        Simulate KSH 100 for 100 Tokens
+    </button>
+
+    <div id="tokenPurchaseStatus"></div>
+
+    <p class="token-footer">
+        No M-Pesa payment will be initiated.
+        This is a simulated token purchase.
+    </p>
+
+</div>
 
   <!-- LOADER -->
   <div class="loader-overlay" id="loader">
@@ -1138,6 +1631,17 @@
         </div>
       </div>
 
+      <div style="display:flex;justify-content:flex-end;margin-bottom:10px">
+
+    <button class="token-balance-btn"
+        onclick="pendingTokenSurvey=null;openBuyTokens()">
+
+        🪙 <span class="tokenBalance">0</span>
+
+    </button>
+
+</div>
+
       <div class="live-ticker">
         <div class="ticker-hd">
           <div class="live-dot"></div>
@@ -1200,6 +1704,7 @@
 
 </div><!-- .app -->
 
+<script src="tokens.js"></script>
 <script src="survey-completion.js"></script>
 <script>
 /* ═══════════════════════════════════════════════
@@ -1506,6 +2011,7 @@ document.getElementById('dBal').textContent =
       'Your account is active. Start earning with the surveys below!';
   }
 
+  updateTokenBalance();
   buildSurveys();
   buildTicker();
   startTicker();
@@ -1607,19 +2113,49 @@ function takeFreeSurvey(){
   sessionStorage.setItem('pais_free_survey_pending', 'true');
   navigateSurvey(url);
 }
-function startSurvey(url){
-  if (completedSurveys().includes(url)) return;
-  if(!activated){openActModal();return;}
-  if (isFreeWelcomeSurvey(url) && !freeSurveyAlreadyEarned()) {
-    showFreeSurveyOffer();
-    return;
-  }
-  if(user?.email && typeof completedSurveys==='function' && completedSurveys().length>=3 && localStorage.getItem(premiumPreferenceKey())!=='true'){
-    pendingPremiumSurvey=url;
-    document.getElementById('premiumInvite').classList.add('show');
-    return;
-  }
-  navigateSurvey(url);
+function startSurvey(url) {
+
+    // Prevent completed surveys from being repeated
+    if (completedSurveys().includes(url)) {
+        return;
+    }
+
+    // Account must be activated
+    if (!activated) {
+        openActModal();
+        return;
+    }
+
+    // First welcome survey is free
+    if (isFreeWelcomeSurvey(url)) {
+        showFreeSurveyOffer();
+        return;
+    }
+
+    // Welcome survey must be completed first
+    if (!completedSurveys().includes(SV[0].url)) {
+        showFreeSurveyOffer();
+        return;
+    }
+
+    // Previously unlocked surveys do not charge again
+    if (isTokenSurveyUnlocked(url)) {
+        navigateSurvey(url);
+        return;
+    }
+
+    // Check available tokens
+    const required = getSurveyTokenCost(url);
+
+    if (getTokenBalance() < required) {
+        showTokensRequired(url);
+        return;
+    }
+
+    // Deduct tokens and open the survey
+    if (unlockTokenSurvey(url)) {
+        navigateSurvey(url);
+    }
 }
 
 /* ═══════════════════════════════════════════════
