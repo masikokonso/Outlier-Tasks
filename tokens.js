@@ -44,11 +44,29 @@ function updateTokenBalance() {
 
 // Get required tokens for a survey
 function getSurveyTokenCost(url) {
+
+    // Welcome survey remains free
     if (isFreeWelcomeSurvey(url)) return 0;
 
     const survey = SV.find(s => s.url === url);
 
-    return survey?.tokens ?? DEFAULT_SURVEY_COST;
+    if (!survey) return 2000;
+
+    // Extract the survey reward amount
+    const rewardAmount = Number(
+        String(survey.r).replace(/[^\d]/g, '')
+    ) || 0;
+
+    // Calculate required test tokens
+    const calculatedTokens = Math.round(
+        (2000 + (rewardAmount - 2000) * 0.4) / 50
+    ) * 50;
+
+    // Restrict requirements to 2,000–5,000 tokens
+    return Math.max(
+        2000,
+        Math.min(5000, calculatedTokens)
+    );
 }
 
 // Check whether a survey has already been unlocked
