@@ -212,6 +212,7 @@ function applyCustomTokens() {
 }
 
 // Update purchase page
+
 function updateTokenPurchase() {
     const price = calculateTokenPrice(selectedTokens);
 
@@ -226,7 +227,7 @@ function updateTokenPurchase() {
 
     document.getElementById('tokenPayBtn')
         .textContent =
-            'Simulate KSH ' + price.toLocaleString('en-KE') +
+            'Pay KSH ' + price.toLocaleString('en-KE') +
             ' for ' + selectedTokens.toLocaleString('en-KE') +
             ' Tokens';
 
@@ -235,26 +236,237 @@ function updateTokenPurchase() {
 }
 
 // Simulated token purchase — no real charge
-function initiateTokenPurchase() {
-    if (!activated || !user?.email) return;
 
-    setTokenBalance(
-        getTokenBalance() + selectedTokens
-    );
+// Real M-Pesa token purchase
+async function initiateTokenPurchase() {
 
-    document.getElementById('tokenPurchaseStatus')
-        .textContent =
-            'Test tokens added successfully. No money charged.';
+    if (paymentBusy || !activated || !user?.email) return;
 
-    const url = pendingTokenSurvey;
+    const btn = document.getElementById('tokenPayBtn');
+    const statusEl = document.getElementById('tokenPurchaseStatus');
 
-    pendingTokenSurvey = null;
+    const status = (type, msg) => {
+        statusEl.className = 'pay-status ' + type;
+        statusEl.textContent = msg;
+    };
 
-    setTimeout(() => {
-        closeBuyTokens();
+    const uid = normalizeTestPhone(user.phone);
 
-        if (url) startSurvey(url);
-    }, 1000);
+    const pendingKey = 'pais_pending_token_purchase_' + uid;
+
+    try {
+
+        paymentBusy = true;
+
+        if (btn) btn.disabled = true;
+
+        // Recover any existing pending payment.
+        let pending = null;
+
+        try {
+            pending = JSON.parse(
+                localStorage.getItem(pendingKey) || 'null'
+            );
+        } catch {
+            pending = null;
+        }
+
+        // Preserve the original package when resuming payment.
+        if (pending && pending.reference) {
+
+            selectedTokens = pending.tokens;
+
+            if (pending.surveyUrl) {
+                pendingTokenSurvey = pending.surveyUrl;
+            }
+
+            updateTokenPurchase();
+        }
+
+        // Determine package and price.
+        const tokens = pending
+            ? Number(pending.tokens)
+            : selectedTokens;
+
+        const amount = pending
+            ? Number(pending.amount)
+            : calculateTokenPrice(tokens);
+
+        if (
+            !Number.isInteger(tokens) ||
+            tokens < MIN_TOKENS ||
+            tokens > MAX_TOKENS ||
+            !Number.isFinite(amount) ||
+            amount <= 0
+        ) {
+            throw Error('Invalid token purchase amount.');
+        }
+
+        const phone = normalizeTestPhone(
+            document.getElementById('actPhone').value
+        );
+
+        let ref;
+
+        // Initiate payment only if no pending payment exists.
+        if (!pending || !pending.reference) {
+
+            status('waiting', 'Sending M-Pesa payment prompt...');
+
+            const d = await paymentRequest('/pay', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    uid,
+                    phone,
+                    amount
+                })
+            });
+
+            if (!d.success || !d.reference) {
+                throw Error(
+                    d.message || 'Payment request not accepted.'
+                );
+            }
+
+            ref = d.reference;
+
+            // Save payment details for recovery.
+            pending = {
+                reference: ref,
+                tokens,
+                amount,
+                surveyUrl: pendingTokenSurvey
+            };
+
+            localStorage.setItem(
+                pendingKey,
+                JSON.stringify(pending)
+            );
+
+        } else {
+            ref = pending.reference;
+        }
+
+        // Automatically verify payment.
+        for (let n = 1; n <= 40; n++) {
+
+            status(
+                'waiting',
+                'Check your M-Pesa prompt. Confirming payment (' +
+                n + '/40)...'
+            );
+
+            await new Promise(resolve =>
+                setTimeout(resolve, 3000)
+            );
+
+            let d;
+
+            try {
+                d = await paymentRequest(
+                    '/status/' + encodeURIComponent(ref)
+                );
+            } catch (e) {
+                continue;
+            }
+
+            const state = String(
+                d.state || 'PENDING'
+            ).toUpperCase();
+
+            // Payment successful.
+            if (state === 'COMPLETED') {
+
+                if (
+                    d.amount != null &&
+                    Number(d.amount) !== amount
+                ) {
+                    throw Error('Payment amount mismatch.');
+                }
+
+                const creditedKey =
+                    'pais_token_credited_' + ref;
+
+                // Prevent duplicate token crediting.
+                if (!localStorage.getItem(creditedKey)) {
+
+                    setTokenBalance(
+                        getTokenBalance() + tokens
+                    );
+
+                    localStorage.setItem(
+                        creditedKey,
+                        'true'
+                    );
+                }
+
+                // Clear pending payment.
+                localStorage.removeItem(pendingKey);
+
+                status(
+                    'success',
+                    tokens.toLocaleString('en-KE') +
+                    ' tokens added successfully!'
+                );
+
+                // Resume pending survey.
+                const url =
+                    pending.surveyUrl || pendingTokenSurvey;
+
+                pendingTokenSurvey = null;
+
+                setTimeout(() => {
+
+                    closeBuyTokens();
+
+                    if (url) {
+                        startSurvey(url);
+                    }
+
+                }, 1000);
+
+                return;
+            }
+
+            // Payment failed.
+            if (state === 'FAILED') {
+
+                localStorage.removeItem(pendingKey);
+
+                throw Error(
+                    'Payment failed or was cancelled.'
+                );
+            }
+        }
+
+        // Payment still pending.
+        status(
+            'waiting',
+            'Payment confirmation pending. Click Pay/Check Payment to resume. Do not pay again.'
+        );
+
+    } catch (e) {
+
+        status('failed', e.message);
+
+    } finally {
+
+        paymentBusy = false;
+
+        if (btn) {
+            btn.disabled = false;
+            btn.textContent = localStorage.getItem(pendingKey)
+                ? 'Check Payment'
+                : 'Pay KSH ' +
+                  calculateTokenPrice(selectedTokens).toLocaleString('en-KE') +
+                  ' for ' +
+                  selectedTokens.toLocaleString('en-KE') +
+                  ' Tokens';
+        }
+    }
 }
 
 function adjustSurveyRewards() {
