@@ -1032,7 +1032,7 @@
 
         <p>
             This survey requires
-            <strong id="requiredTokens">120</strong>
+            <strong id="requiredTokens">0</strong>
             tokens to access.
         </p>
 
@@ -1044,14 +1044,14 @@
             <br>
 
             🪙 Cost:
-            <span id="requiredTokenCost">120</span>
+            <span id="requiredTokenCost">0</span>
             tokens
 
         </div>
 
         <p>
             ⚠️ You need
-            <strong id="missingTokens">120</strong>
+            <strong id="missingTokens">0</strong>
             more token(s) to unlock this survey.
         </p>
 
@@ -2100,7 +2100,7 @@ function buildSurveys() {
                                 : isTokenSurveyUnlocked(s.url)
                                     ? '✓ Unlocked'
                                     : '🪙 ' +
-                                      getSurveyTokenCost(s.url)
+                                      getSurveyTokenCost(s.url)//getSurveyTokenCost(s.url)
                                       .toLocaleString('en-KE') +
                                       ' Tokens'
                             }
