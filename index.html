@@ -2051,13 +2051,17 @@ function buildSurveys(){
        </div>`
     : activated
         ? `<div class="surv-action">
-             <span style="color:#b45309;font-weight:700">
-    ${isFreeWelcomeSurvey(s.url)
-        ? 'Free Survey'
-        : '🪙 ' +
-          getSurveyTokenCost(s.url).toLocaleString('en-KE') +
-          ' Tokens'}
-</span>
+<div id="dashboardTokenSection"
+     style="display:none;justify-content:flex-end;margin-bottom:10px">
+
+    <button class="token-balance-btn"
+        onclick="pendingTokenSurvey=null;openBuyTokens()">
+
+        🪙 <span class="tokenBalance">0</span>
+
+    </button>
+
+</div>
              <button class="start-btn" onclick="event.stopPropagation();startSurvey('${s.url}')">Start Survey</button>
            </div>`
         : `<div class="surv-lock">
