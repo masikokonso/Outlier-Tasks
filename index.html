@@ -2084,19 +2084,26 @@ function selectPayment(method) {
   document.getElementById('paymentDetailsPopup').classList.add('show');
 }
 
-async function savePaymentMethod() {
+
+function savePaymentMethod() {
   const error = document.getElementById('paymentError');
   const btn = document.getElementById('paymentContinue');
+
   let details = {};
 
-  if (!selectedPaymentMethod) return;
+  if (!selectedPaymentMethod) {
+    error.textContent = 'Please select a payment method first.';
+    error.style.display = 'block';
+    return;
+  }
 
   if (selectedPaymentMethod === 'mpesa' ||
       selectedPaymentMethod === 'airtel') {
+
     const fullName = document.getElementById('mobileFullName').value.trim();
     const phone = document.getElementById('paymentPhone').value.replace(/\D/g, '');
-    const alternativePhone = document.getElementById('paymentAlternativePhone').value
-      .replace(/\D/g, '');
+    const alternativePhone = document.getElementById('paymentAlternativePhone').value.replace(/\D/g, '');
+
     const normalized = phone.replace(/^254/, '').replace(/^0/, '');
     const normalizedAlternative = alternativePhone
       ? alternativePhone.replace(/^254/, '').replace(/^0/, '')
@@ -2107,11 +2114,13 @@ async function savePaymentMethod() {
       error.style.display = 'block';
       return;
     }
+
     if (!/^[17]\d{8}$/.test(normalized)) {
       error.textContent = 'Please enter a valid Kenyan mobile number.';
       error.style.display = 'block';
       return;
     }
+
     if (normalizedAlternative &&
         !/^[17]\d{8}$/.test(normalizedAlternative)) {
       error.textContent = 'Please enter a valid alternative number or leave it blank.';
@@ -2121,13 +2130,17 @@ async function savePaymentMethod() {
 
     details.fullName = fullName;
     details.phone = '+254' + normalized;
+
     if (normalizedAlternative) {
       details.alternativePhone = '+254' + normalizedAlternative;
     }
-  } else {
+
+  } else if (selectedPaymentMethod === 'bank') {
+
     const name = document.getElementById('bankAccountName').value.trim();
     const bank = document.getElementById('bankName').value;
     const account = document.getElementById('bankAccountNumber').value.trim();
+    const branch = document.getElementById('bankBranch').value.trim();
 
     if (!name || !bank || !/^[a-zA-Z0-9-]{5,30}$/.test(account)) {
       error.textContent = 'Please enter valid bank account details.';
@@ -2138,44 +2151,37 @@ async function savePaymentMethod() {
     details.accountName = name;
     details.bankName = bank;
     details.accountNumber = account;
-    details.branch = document.getElementById('bankBranch').value.trim();
+    details.branch = branch;
+
   }
 
-  error.style.display = 'none';
-  btn.disabled = true;
-  btn.textContent = 'SAVING...';
-
   try {
-    // This endpoint must be implemented on your authenticated backend.
-    const response = await fetch(
-      PAYHERO.backendUrl + '/payout-method',
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer ' + getAuthenticatedUserToken()
-        },
-        body: JSON.stringify({
-          method: selectedPaymentMethod,
-          details
-        })
-      }
+    const savedMethod = {
+      method: selectedPaymentMethod,
+      details: details,
+      savedAt: new Date().toISOString()
+    };
+
+    localStorage.setItem(
+      'savedPaymentMethod',
+      JSON.stringify(savedMethod)
     );
 
-    const result = await response.json();
-    if (!response.ok || !result.success) {
-      throw new Error(result.message || 'Unable to save payment details.');
-    }
+    error.style.display = 'none';
+    btn.disabled = true;
+    btn.textContent = 'SAVED SUCCESSFULLY';
 
     closePaymentDetailsPopup();
     document.getElementById('paymentScreen').classList.remove('show');
-    showLoader(1000, 'Loading available tasks...', () => {
+
+    showLoader(1000, 'Loading available tasks...', function() {
       switchPage('dashboard');
     });
+
   } catch (e) {
-    error.textContent = e.message;
+    error.textContent = 'Unable to save your details. Please try again.';
     error.style.display = 'block';
-  } finally {
+
     btn.disabled = false;
     btn.textContent = 'SAVE & CONTINUE';
   }
