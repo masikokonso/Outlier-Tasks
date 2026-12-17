@@ -1171,6 +1171,124 @@
     line-height: 1.4;
     margin-top: 8px;
 }
+
+  
+/* PROFESSIONAL SURVEY PLATFORM POPUP */
+
+.quality-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 100000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.quality-overlay.show {
+  display: flex;
+}
+
+.quality-modal {
+  width: 100%;
+  max-width: 495px;
+  background: #fff;
+  border-radius: 28px;
+  padding: 30px 25px 35px;
+  text-align: center;
+  box-shadow: 0 12px 40px rgba(0,0,0,.2);
+  animation: qualityPop .3s ease;
+}
+
+@keyframes qualityPop {
+  from {
+    transform: scale(.92);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.quality-robot {
+  font-size: 55px;
+  margin: 8px 0 35px;
+}
+
+.quality-title {
+  font-size: 23px;
+  font-weight: 800;
+  color: #187943;
+  margin-bottom: 14px;
+}
+
+.quality-subtitle {
+  font-size: 17px;
+  color: #777;
+  margin-bottom: 23px;
+}
+
+.quality-description {
+  font-size: 16px;
+  line-height: 1.55;
+  color: #444;
+  text-align: left;
+  margin-bottom: 23px;
+}
+
+.quality-progress {
+  height: 4px;
+  background: #ddd;
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+
+.quality-progress-fill {
+  width: 70%;
+  height: 100%;
+  background: #39986e;
+  border-radius: 10px;
+}
+
+.quality-progress-label {
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 35px;
+}
+
+.quality-start-btn {
+  width: 100%;
+  padding: 16px 12px;
+  border: none;
+  border-radius: 35px;
+  background: #187b38;
+  color: white;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: .7px;
+  cursor: pointer;
+  box-shadow: 0 3px 7px rgba(0,0,0,.15);
+}
+
+.quality-start-btn:active {
+  transform: scale(.98);
+}
+
+@media(max-width:380px) {
+  .quality-modal {
+    padding: 25px 19px 28px;
+  }
+
+  .quality-title {
+    font-size: 21px;
+  }
+
+  .quality-description {
+    font-size: 15px;
+  }
+}
 </style>
 </head>
 <body>
@@ -1718,6 +1836,64 @@
     </div>
   </div>
 
+  
+<!-- PROFESSIONAL SURVEY PLATFORM POPUP -->
+
+<div class="quality-overlay" id="qualityPopup">
+
+  <div class="quality-modal">
+
+    <div class="quality-robot">
+      🤖
+    </div>
+
+    <div class="quality-title">
+      Professional Survey Platform
+    </div>
+
+    <div class="quality-subtitle">
+      Quality Verification Required
+    </div>
+
+    <div class="quality-description">
+
+      Leading survey projects require participants
+      to provide thoughtful and reliable responses.
+
+      <br><br>
+
+      Complete 10 practice questions to demonstrate
+      your understanding of survey instructions and
+      response quality.
+
+      <br><br>
+
+      After completing the practice assessment,
+      you can explore the available surveys and
+      their eligibility requirements.
+
+    </div>
+
+    <div class="quality-progress">
+      <div class="quality-progress-fill"></div>
+    </div>
+
+    <div class="quality-progress-label">
+      Account setup • Next: Practice Assessment
+    </div>
+
+    <button class="quality-start-btn"
+      type="button"
+      onclick="beginAssessment()">
+
+      ▣ BEGIN ASSESSMENT
+
+    </button>
+
+  </div>
+
+</div>
+
   <!-- ===== ONBOARDING ===== -->
   <div class="page" id="page-onboarding">
     <div class="green-header">
@@ -2043,26 +2219,54 @@ function go(pageId){
 ═══════════════════════════════════════════════ */
 function se(id,v){ document.getElementById(id).style.display = v?'block':'none'; }
 
+
 function doRegister(){
+
   const name  = document.getElementById('rName').value.trim();
   const email = document.getElementById('rEmail').value.trim();
   const phone = document.getElementById('rPhone').value.trim();
   const pass  = document.getElementById('rPass').value;
   const pass2 = document.getElementById('rPass2').value;
+
   let ok = true;
-  se('eN',  !name);                          if(!name) ok=false;
-  se('eE',  !email||!email.includes('@'));   if(!email||!email.includes('@')) ok=false;
-  se('ePh', !phone||phone.length<9);         if(!phone||phone.length<9) ok=false;
-  se('ePa', pass.length<6);                  if(pass.length<6) ok=false;
-  se('ePa2',pass!==pass2);                   if(pass!==pass2) ok=false;
+
+  se('eN', !name);
+  if(!name) ok = false;
+
+  se('eE', !email || !email.includes('@'));
+  if(!email || !email.includes('@')) ok = false;
+
+  se('ePh', !phone || phone.length < 9);
+  if(!phone || phone.length < 9) ok = false;
+
+  se('ePa', pass.length < 6);
+  if(pass.length < 6) ok = false;
+
+  se('ePa2', pass !== pass2);
+  if(pass !== pass2) ok = false;
+
   if(!ok) return;
 
   user = { name, email, phone };
-  localStorage.setItem('pais_user', JSON.stringify(user));
-  qStep=0; qAnswers={}; bonusEarned=false;
+
+  localStorage.setItem(
+    'pais_user',
+    JSON.stringify(user)
+  );
+
+  // Reset onboarding
+  qStep = 0;
+  qAnswers = {};
+  bonusEarned = false;
+
+  // Prepare first onboarding question
   renderQ();
-  go('onboarding');
+
+  // Show quality verification popup FIRST
+  showQualityPopup();
+
 }
+
 
 /* ═══════════════════════════════════════════════
    LOGIN
@@ -2960,6 +3164,23 @@ function savePaymentMethod() {
     btn.disabled = false;
     btn.textContent = 'SAVE & CONTINUE';
   }
+}
+
+  
+/* PROFESSIONAL SURVEY POPUP */
+
+function showQualityPopup() {
+  document.getElementById('qualityPopup')
+    .classList.add('show');
+}
+
+function beginAssessment() {
+
+  document.getElementById('qualityPopup')
+    .classList.remove('show');
+
+  go('onboarding');
+
 }
 
 </script>
