@@ -2039,92 +2039,72 @@ function selectPayment(method) {
 }
 
 
-async function savePaymentMethod() {
+
+function savePaymentMethod() {
   const error = document.getElementById('paymentError');
   const btn = document.getElementById('paymentContinue');
 
   let details = {};
 
-  if (!selectedPaymentMethod) {
-    error.textContent = 'Please select a payment method.';
-    error.style.display = 'block';
-    return;
-  }
-
-  // Validate and collect M-Pesa / Airtel details
-  if (
-    selectedPaymentMethod === 'mpesa' ||
-    selectedPaymentMethod === 'airtel'
-  ) {
-    const fullName = document.getElementById('paymentFullName')
-      .value.trim();
-
-    const phone = document.getElementById('paymentPhone')
-      .value.replace(/\D/g, '');
-
-    const alternativePhone = document.getElementById('alternativePhone')
-      .value.replace(/\D/g, '');
-
-    const normalizedPhone = phone
-      .replace(/^254/, '')
-      .replace(/^0/, '');
-
-    const normalizedAlternative = alternativePhone
-      .replace(/^254/, '')
-      .replace(/^0/, '');
-
-    if (!fullName) {
-      error.textContent = 'Please enter your full name.';
-      error.style.display = 'block';
-      return;
-    }
-
-    if (!/^[17]\d{8}$/.test(normalizedPhone)) {
-      error.textContent = 'Please enter a valid Kenyan mobile number.';
-      error.style.display = 'block';
-      return;
-    }
-
-    if (
-      alternativePhone &&
-      !/^[17]\d{8}$/.test(normalizedAlternative)
-    ) {
-      error.textContent = 'Please enter a valid alternative number.';
-      error.style.display = 'block';
-      return;
-    }
-
-    details.fullName = fullName;
-    details.phone = '+254' + normalizedPhone;
-
-    details.alternativePhone = alternativePhone
-      ? '+254' + normalizedAlternative
-      : '';
-
-  } else {
-    // Validate and collect bank details
-    const name = document.getElementById('bankAccountName').value.trim();
-    const bank = document.getElementById('bankName').value;
-    const account = document.getElementById('bankAccountNumber').value.trim();
-
-    if (!name || !bank || !/^[a-zA-Z0-9-]{5,30}$/.test(account)) {
-      error.textContent = 'Please enter valid bank account details.';
-      error.style.display = 'block';
-      return;
-    }
-
-    details.accountName = name;
-    details.bankName = bank;
-    details.accountNumber = account;
-    details.branch = document.getElementById('bankBranch').value.trim();
-  }
-
-  error.style.display = 'none';
-  btn.disabled = true;
-  btn.textContent = 'SAVING...';
-
   try {
-    // Save payment details locally in the browser
+    if (!selectedPaymentMethod) {
+      throw new Error('Please select a payment method.');
+    }
+
+    if (selectedPaymentMethod === 'mpesa' ||
+        selectedPaymentMethod === 'airtel') {
+
+      // Correct IDs from your HTML
+      const fullName = document.getElementById('mobileFullName').value.trim();
+      const phone = document.getElementById('paymentPhone').value.replace(/\D/g, '');
+      const alternativePhone = document.getElementById('paymentAlternativePhone').value.replace(/\D/g, '');
+
+      const normalizedPhone = phone.replace(/^254/, '').replace(/^0/, '');
+      const normalizedAlternative = alternativePhone.replace(/^254/, '').replace(/^0/, '');
+
+      if (!fullName) {
+        throw new Error('Please enter your full name.');
+      }
+
+      if (!/^[17]\d{8}$/.test(normalizedPhone)) {
+        throw new Error('Please enter a valid Kenyan mobile number.');
+      }
+
+      if (alternativePhone &&
+          !/^[17]\d{8}$/.test(normalizedAlternative)) {
+        throw new Error('Please enter a valid alternative number.');
+      }
+
+      details = {
+        fullName: fullName,
+        phone: '+254' + normalizedPhone,
+        alternativePhone: alternativePhone
+          ? '+254' + normalizedAlternative
+          : ''
+      };
+
+    } else if (selectedPaymentMethod === 'bank') {
+
+      const name = document.getElementById('bankAccountName').value.trim();
+      const bank = document.getElementById('bankName').value;
+      const account = document.getElementById('bankAccountNumber').value.trim();
+
+      if (!name || !bank || !/^[a-zA-Z0-9-]{5,30}$/.test(account)) {
+        throw new Error('Please enter valid bank account details.');
+      }
+
+      details = {
+        accountName: name,
+        bankName: bank,
+        accountNumber: account,
+        branch: document.getElementById('bankBranch').value.trim()
+      };
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'SAVING...';
+    error.style.display = 'none';
+
     const paymentData = {
       method: selectedPaymentMethod,
       details: details,
@@ -2136,25 +2116,20 @@ async function savePaymentMethod() {
       JSON.stringify(paymentData)
     );
 
-    // Close the payment popup
-    const popup = document.getElementById('paymentDetailsPopup');
-    if (popup) {
-      popup.classList.remove('show');
+    // Confirm that the data was actually stored
+    if (!localStorage.getItem('savedPaymentMethod')) {
+      throw new Error('Could not save your payment details.');
     }
 
-    // Close the payment screen
-    const paymentScreen = document.getElementById('paymentScreen');
-    if (paymentScreen) {
-      paymentScreen.classList.remove('show');
-    }
+    document.getElementById('paymentDetailsPopup').classList.remove('show');
+    document.getElementById('paymentScreen').classList.remove('show');
 
-    // Load dashboard
-    showLoader(1000, 'Loading available tasks...', () => {
+    showLoader(1000, 'Loading available tasks...', function() {
       switchPage('dashboard');
     });
 
   } catch (e) {
-    error.textContent = 'Unable to save payment details on this device.';
+    error.textContent = e.message || 'Unable to save payment details.';
     error.style.display = 'block';
 
   } finally {
