@@ -1981,6 +1981,8 @@ function getGreet(){
 
 function loadDash(){
   if(!user) return;
+  adjustSurveyRewards();
+updateTokenVisibility();
   const first = user.name.split(' ')[0];
   document.getElementById('dGreet').textContent =
     `${getGreet()}, ${first}! 👋`;
@@ -2497,6 +2499,8 @@ function previewWithdrawal() {
 function onPaymentSuccess(){
   activated = true;
   localStorage.setItem('pais_activated','true');
+  adjustSurveyRewards();
+updateTokenVisibility();
   setPayStatus('success','✅ Payment successful! Your account is now activated.');
 
   setTimeout(()=>{
