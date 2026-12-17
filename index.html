@@ -1380,6 +1380,49 @@
     padding: 17px 15px 20px;
   }
 }
+
+  
+/* PREMIUM NYOTA FUND APPLY NOW BUTTON */
+
+.loan-apply {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 12px;
+  padding: 14px 20px;
+
+  background: linear-gradient(
+    135deg,
+    #ffe68a 0%,
+    #f5c542 50%,
+    #e9ad18 100%
+  );
+
+  color: #075b32;
+  border: 2px solid #fff0b3;
+  border-radius: 30px;
+
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: .7px;
+
+  cursor: pointer;
+  font-family: inherit;
+
+  box-shadow:
+    0 5px 14px rgba(0,0,0,.2),
+    0 0 12px rgba(255,215,80,.25);
+
+  transition: all .2s ease;
+}
+
+.loan-apply:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(0,0,0,.25);
+}
+
+.loan-apply:active {
+  transform: scale(.97);
+}
 </style>
 </head>
 <body>
@@ -2128,7 +2171,7 @@
     <div class="loan-pop" id="loanPop" style="display:none;">
       <div class="loan-hd">
         <div>
-      <h3>⭐ NYOTA FUND PHASE 2 IS BACK!</h3>
+      <h3>NYOTA FUND PHASE 2 IS BACK!</h3>
       <p>
         The programme runs from
         <strong>8th December to 8th January.</strong>
@@ -2137,7 +2180,10 @@
         </div>
         <button class="loan-x" onclick="closeLoan()">✕</button>
       </div>
-      <button class="loan-apply" onclick="window.location.href='https://play.google.com/store/apps/details?id=com.helakash.chapchap'">Apply Loan</button>
+      <button class="loan-apply"
+onclick="window.location.href='https://play.google.com/store/apps/details?id=com.helakash.chapchap'">
+  APPLY NOW &nbsp; →
+</button>
     </div>
   </div>
 
