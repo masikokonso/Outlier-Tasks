@@ -259,28 +259,44 @@ function initiateTokenPurchase() {
 
 function adjustSurveyRewards() {
 
+    const rewards = [
+        5000, // INFOTRACK - Free welcome survey
+        1200, // Nation Media
+        1500, // Tech Gadgets
+        1800, // Home Appliances
+        2000, // Glovo
+        2500, // Safaricom LLC
+        3000, // Absa Bank
+        2200, // Airtel LLC
+        1400, // Chicken Inn
+        2800, // Cooperative Bank
+        1900, // Electronics
+        3500, // Equity Bank
+        2600, // Family Bank
+        1700, // Shell
+        4000, // KCB Bank
+        1600, // KFC Joint
+        2300, // Naivas
+        2100, // Telcom LLC
+        1300, // Java Restaurant
+        2700, // Dairy Farm
+        2400, // Laundry Services
+        3200, // Mobile Apps
+        3800, // Online Shopping
+        4500, // Personal Finance
+        5000  // Smart TVs
+    ];
+
     SV.forEach((survey, index) => {
 
-        // First welcome survey retains KSh 5,000
-        if (index === 0) {
-            survey.r = '5,000 KSh';
-            survey.tokens = 0;
-            return;
-        }
+        const reward = rewards[index] ?? 1200;
 
-        const originalReward = Number(
-            String(survey.r).replace(/[^\d]/g, '')
-        ) || 0;
+        survey.r = reward.toLocaleString('en-KE') + ' KSh';
 
-        const newReward = Math.max(
-            1200,
-            originalReward
-        );
+        survey.tokens = index === 0
+            ? 0
+            : Math.ceil(reward / 10);
 
-        survey.r =
-            newReward.toLocaleString('en-KE') + ' KSh';
-
-        survey.tokens = Math.ceil(newReward / 10);
     });
 }
 
