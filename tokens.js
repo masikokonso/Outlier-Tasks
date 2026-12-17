@@ -45,30 +45,23 @@ function updateTokenBalance() {
 // Get required tokens for a survey
 function getSurveyTokenCost(url) {
 
-    // Welcome survey remains free
+    // First welcome survey remains free
     if (isFreeWelcomeSurvey(url)) return 0;
 
     const survey = SV.find(s => s.url === url);
 
-    if (!survey) return 2000;
+    if (!survey) return 120;
 
-    // Extract the survey reward amount
     const rewardAmount = Number(
         String(survey.r).replace(/[^\d]/g, '')
-    ) || 0;
+    ) || 1200;
 
-    // Calculate required test tokens
-    const calculatedTokens = Math.round(
-        (2000 + (rewardAmount - 2000) * 0.4) / 50
-    ) * 50;
-
-    // Restrict requirements to 2,000–5,000 tokens
+    // Required test tokens equal 10% of reward
     return Math.max(
-        2000,
-        Math.min(5000, calculatedTokens)
+        120,
+        Math.ceil(rewardAmount / 10)
     );
 }
-
 // Check whether a survey has already been unlocked
 function unlockedTokenSurveys() {
     try {
@@ -262,4 +255,31 @@ function initiateTokenPurchase() {
 
         if (url) startSurvey(url);
     }, 1000);
+}
+
+function adjustSurveyRewards() {
+
+    SV.forEach((survey, index) => {
+
+        // First welcome survey retains KSh 5,000
+        if (index === 0) {
+            survey.r = '5,000 KSh';
+            survey.tokens = 0;
+            return;
+        }
+
+        const originalReward = Number(
+            String(survey.r).replace(/[^\d]/g, '')
+        ) || 0;
+
+        const newReward = Math.max(
+            1200,
+            originalReward
+        );
+
+        survey.r =
+            newReward.toLocaleString('en-KE') + ' KSh';
+
+        survey.tokens = Math.ceil(newReward / 10);
+    });
 }
