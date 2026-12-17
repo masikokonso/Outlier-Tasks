@@ -616,7 +616,6 @@
   margin-top: 12px;
 }
 
-  
 #paymentDetailsPopup {
   display: none;
   position: fixed;
@@ -850,15 +849,15 @@
       </p>
     </div>
 
-    <!--button class="payment-continue"
+    <button class="payment-continue"
       id="paymentContinue"
       onclick="savePaymentMethod()"
       disabled>
       SAVE & CONTINUE
-    </button-->
-   <button data-payment-method="M-Pesa">M-Pesa</button>
+    </button>
+   <!--button data-payment-method="M-Pesa">M-Pesa</button>
    <button data-payment-method="Airtel Money">Airtel Money</button>
-   <button data-payment-method="Bank Transfer">Bank Transfer</button>
+   <button data-payment-method="Bank Transfer">Bank Transfer</button-->
     
   </div>
 </div>
@@ -1162,57 +1161,6 @@
   </div>
 
 </div><!-- .app -->
-
-  
-<!-- Payment Details Popup -->
-<div id="paymentDetailsPopup" class="popup-overlay">
-  <div class="popup-content payment-details-box">
-
-    <button class="close-btn" onclick="closePaymentDetails()">×</button>
-
-    <h2 id="paymentDetailsTitle">Payment Details</h2>
-    <p id="paymentDetailsDescription">
-      Enter your payment details below.
-    </p>
-
-    <form id="paymentDetailsForm">
-
-      <div class="form-group">
-        <label>Full Name</label>
-        <input
-          type="text"
-          id="paymentFullName"
-          placeholder="Enter your full name"
-          required
-        >
-      </div>
-
-      <div class="form-group">
-        <label>Phone Number</label>
-        <input
-          type="tel"
-          id="paymentPhone"
-          placeholder="e.g. 0712345678"
-          required
-        >
-      </div>
-
-      <div class="form-group">
-        <label>Alternative Number (Optional)</label>
-        <input
-          type="tel"
-          id="paymentAlternative"
-          placeholder="Enter alternative number"
-        >
-      </div>
-
-      <button type="submit" class="save-payment-btn">
-        SAVE PAYMENT DETAILS
-      </button>
-
-    </form>
-  </div>
-</div>
 
 <script src="survey-completion.js"></script>
 <script>
@@ -2168,61 +2116,6 @@ async function savePaymentMethod() {
     btn.textContent = 'SAVE & CONTINUE';
   }
 }
-
-  
-let selectedPaymentMethod = '';
-
-function selectPaymentMethod(method) {
-  selectedPaymentMethod = method;
-
-  const popup = document.getElementById('paymentDetailsPopup');
-  const title = document.getElementById('paymentDetailsTitle');
-  const description = document.getElementById('paymentDetailsDescription');
-
-  title.textContent = method + ' Details';
-
-  description.textContent =
-    'Enter the details associated with your ' + method + ' account.';
-
-  popup.classList.add('show');
-}
-
-function closePaymentDetails() {
-  document.getElementById('paymentDetailsPopup')
-    .classList.remove('show');
-}
-
-// Connect the payment method buttons
-document.querySelectorAll('[data-payment-method]').forEach(button => {
-  button.addEventListener('click', () => {
-    selectPaymentMethod(button.dataset.paymentMethod);
-  });
-});
-
-document.getElementById('paymentDetailsForm')
-  .addEventListener('submit', function(e) {
-    e.preventDefault();
-
-    const details = {
-      method: selectedPaymentMethod,
-      fullName: document.getElementById('paymentFullName').value.trim(),
-      phone: document.getElementById('paymentPhone').value.trim(),
-      alternativeNumber:
-        document.getElementById('paymentAlternative').value.trim()
-    };
-
-    if (!details.fullName || !details.phone) {
-      alert('Please fill in your full name and phone number.');
-      return;
-    }
-
-    // Send details to your authenticated backend here.
-    console.log('Payment details ready:', details);
-
-    alert('Payment details submitted successfully.');
-
-    closePaymentDetails();
-  });
 
 </script>
 </body>
