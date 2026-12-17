@@ -2051,7 +2051,13 @@ function buildSurveys(){
        </div>`
     : activated
         ? `<div class="surv-action">
-             <span>Questions: Available</span>
+             <span style="color:#b45309;font-weight:700">
+    ${isFreeWelcomeSurvey(s.url)
+        ? 'Free Survey'
+        : '🪙 ' +
+          getSurveyTokenCost(s.url).toLocaleString('en-KE') +
+          ' Tokens'}
+</span>
              <button class="start-btn" onclick="event.stopPropagation();startSurvey('${s.url}')">Start Survey</button>
            </div>`
         : `<div class="surv-lock">
