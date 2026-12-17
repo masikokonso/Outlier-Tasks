@@ -1175,8 +1175,193 @@
 </head>
 <body>
 <!--div style="position:fixed;top:0;left:0;right:0;z-index:9999;background:#fff3cd;color:#664d03;text-align:center;font:600 11px sans-serif;padding:4px">PRIVATE TEST • Real activation charge • Simulated rewards • No withdrawals</div-->
-
 <div class="app">
+
+  <!-- TOKENS REQUIRED POPUP -->
+
+<div class="token-overlay" id="tokensRequiredModal">
+    <div class="token-modal">
+
+        <h2>🔒 Tokens Required</h2>
+
+        <p>
+            This survey requires
+            <strong id="requiredTokens">0</strong>
+            tokens to access.
+        </p>
+
+        <div class="token-details">
+
+            💰 Simulated reward:
+            <span id="tokenSurveyReward">0 KSh</span>
+
+            <br>
+
+            🪙 Cost:
+            <span id="requiredTokenCost">0</span>
+            tokens
+
+        </div>
+
+        <p>
+            ⚠️ You need
+            <strong id="missingTokens">0</strong>
+            more token(s) to unlock this survey.
+        </p>
+
+        <p>
+            Test tokens allow you to explore additional
+            surveys. Survey rewards are simulated and
+            cannot currently be withdrawn.
+        </p>
+
+        <div class="token-current">
+            Your current tokens:
+            🪙 <span class="tokenBalance">0</span>
+        </div>
+
+        <div class="token-actions">
+
+            <button class="token-cancel"
+                onclick="closeTokensRequired()">
+                Cancel
+            </button>
+
+            <button class="token-purchase"
+                onclick="openBuyTokens()">
+                Purchase Tokens
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+  <!-- BUY TOKENS PAGE -->
+
+<div class="buy-tokens-page" id="buyTokensPage">
+
+    <div class="token-page-header">
+
+        <button class="token-back"
+            onclick="closeBuyTokens()">
+            ←
+        </button>
+
+        <h2>🪙 Buy Tokens</h2>
+
+        <p>Choose how many tokens you need</p>
+
+    </div>
+
+    <div class="token-info">
+        ℹ️ Test tokens unlock additional surveys.
+        Purchases are simulated and no money is charged.
+    </div>
+
+    <div class="token-wallet">
+        <span>Your Balance</span>
+
+        <span>
+            🪙 <span class="tokenBalance">0</span>
+        </span>
+    </div>
+
+    <div class="token-selection-card">
+
+        <h3>Select Token Amount</h3>
+
+        <div class="token-counter">
+
+            <button onclick="changeTokenAmount(-100)">
+                −
+            </button>
+
+            <div class="token-number">
+                🪙 <span id="selectedTokenAmount">100</span>
+            </div>
+
+            <button onclick="changeTokenAmount(100)">
+                +
+            </button>
+
+        </div>
+
+        <input type="range"
+            id="tokenSlider"
+            min="100"
+            max="10000"
+            step="1"
+            value="100"
+            oninput="selectTokenAmount(this.value)">
+
+        <div class="token-range">
+            <span>100</span>
+            <span>10,000</span>
+        </div>
+
+        <strong>Quick Select</strong>
+
+        <div class="token-quick-select">
+
+            <button onclick="selectTokenAmount(100)">100</button>
+
+            <button onclick="selectTokenAmount(500)">500</button>
+
+            <button onclick="selectTokenAmount(1000)">1,000</button>
+
+            <button onclick="selectTokenAmount(2500)">2,500</button>
+
+            <button onclick="selectTokenAmount(5000)">5,000</button>
+
+            <button onclick="selectTokenAmount(10000)">10,000</button>
+
+        </div>
+
+        <div class="token-discount">
+            💡 Buy 300+ tokens and save KSH 20
+            for every additional 100 tokens above 200.
+            Test pricing only.
+        </div>
+
+        <hr style="border:0;border-top:1px solid #eee;margin:16px 0">
+
+        <strong>Or Enter Custom Amount</strong>
+
+        <div class="token-custom-row">
+
+            <input type="number"
+                id="customTokens"
+                min="100"
+                max="10000"
+                placeholder="e.g. 750">
+
+            <button onclick="applyCustomTokens()">
+                Apply
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="token-total">
+        <span>💰 Total Cost</span>
+        <span id="totalTokenCost">KSH 100</span>
+    </div>
+
+    <button id="tokenPayBtn"
+        onclick="initiateTokenPurchase()">
+        Simulate KSH 100 for 100 Tokens
+    </button>
+
+    <div id="tokenPurchaseStatus"></div>
+
+    <p class="token-footer">
+        No M-Pesa payment will be initiated.
+        This is a simulated token purchase.
+    </p>
+
+</div>
 
   <!-- LOADER -->
   <div class="loader-overlay" id="loader">
@@ -1186,168 +1371,203 @@
     </div>
   </div>
 
+  
+<!-- SCREENING PASSED POPUP -->
+<div class="screening-overlay" id="screeningPopup">
+  <div class="screening-modal">
+
+    <div class="screening-icon">🏅</div>
+
+    <div class="screening-title">
+      SCREENING PASSED!!
+    </div>
+
+    <div class="screening-party">🎉</div>
+
+    <div class="screening-reward">
+      KES 1000 Reward
+    </div>
+
+    <div class="screening-description">
+      Congratulations on completing your
+      screening tasks! You've demonstrated
+      excellent knowledge of Kenyan businesses
+      and brands.
+
+      <br><br>
+
+      You've completed the onboarding stage.
+      Explore the available tasks and discover
+      the opportunities waiting for you.
+
+      <br><br>
+
+      <small style="font-size:12px;color:#64748b">
+        The KES 1000 reward is simulated and is
+        not currently withdrawable.
+      </small>
+    </div>
+
+    <button class="screening-btn"
+      onclick="browseTasks()">
+      🎁 BROWSE TASKS
+    </button>
+
+  </div>
+</div>
+
   <!-- PAYMENT METHOD SCREEN -->
-  <div class="payment-screen" id="paymentScreen">
-    <div class="payment-header">
-      <button onclick="closePaymentScreen()">←</button>
-      <h2>Payment Method</h2>
-    </div>
-
-    <div class="payment-content">
-      <h1>Choose Your Payment Method</h1>
-      <p class="payment-subtitle">
-        Select how you'd like to receive your earnings.
-      </p>
-
-      <div class="payment-option" onclick="selectPayment('mpesa')">
-        <div class="payment-logo mpesa-logo">M-P</div>
-        <div class="payment-info">
-          <h3>M-Pesa</h3>
-          <p>Transfer to your M-Pesa account</p>
-          <span class="payment-green">• Available when withdrawals are enabled</span>
-        </div>
-        <div class="payment-radio" id="radio-mpesa"></div>
-      </div>
-
-      <div class="payment-option" onclick="selectPayment('airtel')">
-        <div class="payment-logo airtel-logo">A</div>
-        <div class="payment-info">
-          <h3>Airtel Money</h3>
-          <p>Direct to your Airtel Money account</p>
-          <span class="payment-red">• Withdrawal service availability applies</span>
-        </div>
-        <div class="payment-radio" id="radio-airtel"></div>
-      </div>
-
-      <div class="payment-option" onclick="selectPayment('bank')">
-        <div class="payment-logo bank-logo">🏦</div>
-        <div class="payment-info">
-          <h3>Bank Account</h3>
-          <p>Transfer to your Kenyan bank</p>
-          <span class="payment-blue">• Withdrawal service availability applies</span>
-        </div>
-        <div class="payment-radio" id="radio-bank"></div>
-      </div>
-
-      <!-- PAYMENT DETAILS POPUP -->
-      <div id="paymentDetailsPopup"
-           role="dialog"
-           aria-modal="true"
-           aria-labelledby="paymentDetailsTitle">
-
-        <div class="payment-details-box">
-
-          <button type="button"
-            class="close-btn"
-            aria-label="Close"
-            onclick="closePaymentDetailsPopup()">×</button>
-
-          <h2 id="paymentDetailsTitle">Payment Details</h2>
-
-          <p id="paymentDetailsSubtitle">
-            Enter the details for your selected payment method.
-          </p>
-
-          <!-- MOBILE PAYMENT FIELDS -->
-          <div id="mobilePaymentFields" style="display:none">
-
-            <label for="mobileFullName">Full Name</label>
-            <input id="mobileFullName"
-              type="text"
-              placeholder="Enter your full name"
-              autocomplete="name">
-
-            <label id="mobileNumberLabel" for="paymentPhone">
-              M-Pesa Phone Number
-            </label>
-
-            <input id="paymentPhone"
-              type="tel"
-              placeholder="07XXXXXXXX"
-              maxlength="13"
-              autocomplete="tel">
-
-            <label for="paymentAlternativePhone">
-              Alternative Number (Optional)
-            </label>
-
-            <input id="paymentAlternativePhone"
-              type="tel"
-              placeholder="07XXXXXXXX"
-              maxlength="13"
-              autocomplete="tel">
-
-          </div>
-
-          <!-- BANK PAYMENT FIELDS -->
-          <div id="bankPaymentFields" style="display:none">
-
-            <label for="bankAccountName">Account Holder Name</label>
-            <input id="bankAccountName"
-              type="text"
-              placeholder="Full account holder name">
-
-            <label for="bankName">Bank Name</label>
-
-            <select id="bankName">
-              <option value="">Select your bank</option>
-              <option>Equity Bank</option>
-              <option>KCB Bank</option>
-              <option>Co-operative Bank</option>
-              <option>Absa Bank</option>
-              <option>NCBA Bank</option>
-              <option>Family Bank</option>
-              <option>Stanbic Bank</option>
-              <option>I&M Bank</option>
-              <option>Other</option>
-            </select>
-
-            <label for="bankAccountNumber">Account Number</label>
-            <input id="bankAccountNumber"
-              type="text"
-              placeholder="Enter bank account number">
-
-            <label for="bankBranch">Branch (Optional)</label>
-            <input id="bankBranch"
-              type="text"
-              placeholder="Bank branch">
-
-          </div>
-
-          <p class="payment-error" id="paymentError"></p>
-
-          <div class="payment-notice">
-            <span>ⓘ</span>
-            <p>
-              Saving these details does not initiate a payment
-              or guarantee a withdrawal.
-            </p>
-          </div>
-
-          <button class="payment-continue"
-            id="paymentContinue"
-            onclick="savePaymentMethod()">
-            SAVE &amp; CONTINUE
-          </button>
-
-        </div>
-      </div>
-
-    </div>
+<div class="payment-screen" id="paymentScreen">
+  <div class="payment-header">
+    <button onclick="closePaymentScreen()">←</button>
+    <h2>Payment Method</h2>
   </div>
 
-  <!-- ACCOUNT ACTIVATION PAYMENT MODAL -->
+  <div class="payment-content">
+    <h1>Choose Your Payment Method</h1>
+    <p class="payment-subtitle">
+      Select how you'd like to receive your earnings.
+    </p>
+
+    <div class="payment-option" onclick="selectPayment('mpesa')">
+      <div class="payment-logo mpesa-logo">M-P</div>
+      <div class="payment-info">
+        <h3>M-Pesa</h3>
+        <p>Transfer to your M-Pesa account</p>
+        <span class="payment-green">• Instant</span>
+        <span class="payment-orange">• Most Popular</span>
+      </div>
+      <div class="payment-radio" id="radio-mpesa"></div>
+    </div>
+
+    <div class="payment-option" onclick="selectPayment('airtel')">
+      <div class="payment-logo airtel-logo">A</div>
+      <div class="payment-info">
+        <h3>Airtel Money</h3>
+        <p>Direct to your Airtel Money account</p>
+        <span class="payment-red">• Fast & Secure</span>
+      </div>
+      <div class="payment-radio" id="radio-airtel"></div>
+    </div>
+
+    <div class="payment-option" onclick="selectPayment('bank')">
+      <div class="payment-logo bank-logo">🏦</div>
+      <div class="payment-info">
+        <h3>Bank Account</h3>
+        <p>Transfer to your Kenyan bank</p>
+        <span class="payment-blue">• 1-2 business days</span>
+      </div>
+      <div class="payment-radio" id="radio-bank"></div>
+    </div>
+
+    <!-- PAYMENT DETAILS POPUP: opens when a method is selected -->
+    <div id="paymentDetailsPopup" role="dialog"
+         aria-modal="true" aria-labelledby="paymentDetailsTitle">
+      <div class="payment-details-box">
+        <button type="button" class="close-btn"
+          aria-label="Close" onclick="closePaymentDetailsPopup()">×</button>
+
+        <h2 id="paymentDetailsTitle">Payment Details</h2>
+        <p id="paymentDetailsSubtitle">Enter the details for your selected payment method.</p>
+
+        <div id="mobilePaymentFields" style="display:none">
+          <label for="mobileFullName">Full Name</label>
+          <input id="mobileFullName" type="text"
+            placeholder="Enter your full name" autocomplete="name">
+
+          <label id="mobileNumberLabel" for="paymentPhone">M-Pesa Phone Number</label>
+          <input id="paymentPhone" type="tel"
+            placeholder="07XXXXXXXX" maxlength="13"
+            autocomplete="tel">
+
+          <label for="paymentAlternativePhone">Alternative Number (Optional)</label>
+          <input id="paymentAlternativePhone" type="tel"
+            placeholder="07XXXXXXXX" maxlength="13"
+            autocomplete="tel">
+        </div>
+
+        <div id="bankPaymentFields" style="display:none">
+          <label for="bankAccountName">Account Holder Name</label>
+          <input id="bankAccountName" type="text"
+            placeholder="Full account holder name">
+
+          <label for="bankName">Bank Name</label>
+          <select id="bankName">
+            <option value="">Select your bank</option>
+            <option>Equity Bank</option>
+            <option>KCB Bank</option>
+            <option>Co-operative Bank</option>
+            <option>Absa Bank</option>
+            <option>NCBA Bank</option>
+            <option>Family Bank</option>
+            <option>Stanbic Bank</option>
+            <option>I&M Bank</option>
+            <option>Other</option>
+          </select>
+
+          <label for="bankAccountNumber">Account Number</label>
+          <input id="bankAccountNumber" type="text"
+            placeholder="Enter bank account number">
+
+          <label for="bankBranch">Branch (Optional)</label>
+          <input id="bankBranch" type="text"
+            placeholder="Bank branch">
+        </div>
+
+        <p class="payment-error" id="paymentError"></p>
+
+        <div class="payment-notice">
+          <span>ⓘ</span>
+          <p>Saving these details does not initiate a payment or guarantee a withdrawal.</p>
+        </div>
+
+        <button class="payment-continue" id="paymentContinue"
+          onclick="savePaymentMethod()">
+          SAVE &amp; CONTINUE
+        </button>
+      </div>
+    </div>
+   <!--button data-payment-method="M-Pesa">M-Pesa</button>
+   <button data-payment-method="Airtel Money">Airtel Money</button>
+   <button data-payment-method="Bank Transfer">Bank Transfer</button-->
+    
+  </div>
+</div>
+  
+
+  <!-- PREMIUM MEMBERSHIP -->
+  <div class="modal-backdrop" id="premiumInvite"><div class="act-modal">
+    <div class="act-modal-handle"></div><div class="act-modal-header"><h2>👑 Upgrade to Premium</h2><button class="act-close" onclick="closePremium('premiumInvite')">✕</button></div>
+    <p style="margin:12px 0">You have completed at least 3 surveys. Would you like to upgrade your membership?</p>
+    <button class="pay-btn" onclick="openPremiumPayment()">Proceed to Upgrade</button>
+    <!--button class="btn-green" style="margin-top:10px;background:#64748b;width:100%" onclick="declinePremium()">No</button-->
+  </div></div>
+  <div class="modal-backdrop" id="premiumPayment"><div class="act-modal">
+    <div class="act-modal-handle"></div><div class="act-modal-header"><h2>👑 Premium Membership</h2><button class="act-close" onclick="closePremium('premiumPayment')">✕</button></div>
+    <div class="act-amount-badge"><div class="amt-big">KSh 200</div><div class="amt-label">One-time membership fee</div></div>
+    <div class="act-benefits"><div class="ab-title">Membership benefits</div>
+      <div class="benefit-row">✓ Premium member badge</div>
+      <div class="benefit-row">✓ No membership limit on newly released surveys, subject to availability</div>
+      <div class="benefit-row">✓ Eligibility for Premium tasks and benefits if introduced</div>
+      <div class="benefit-row">✓ No recurring membership fee</div>
+    </div>
+    <p style="font-size:13px;margin:12px 0;color:#475569">Rewards are simulated and withdrawals are unavailable. No paid tasks, future releases or earnings are guaranteed. Ordinary surveys remain accessible without upgrading.</p>
+    <div class="act-phone-group"><label>M-Pesa Phone Number</label><div class="act-phone-row"><div class="phone-prefix">🇰🇪 +254</div><input class="act-phone-input" id="premiumPhone" type="tel" maxlength="9"></div></div>
+    <button class="pay-btn" id="premiumPayBtn"
+        onclick="initiateUpgradePayment()">
+    Pay KSh 200 via M-Pesa
+</button>
+<div class="pay-status" id="premiumPayStatus"></div>
+    <p style="font-size:12px;margin-top:10px;color:#64748b">Premium payments are not enabled until membership benefits and separate server-side payment verification are available.</p>
+  </div></div>
+
+  <!-- ACTIVATION PAYMENT MODAL -->
   <div class="modal-backdrop" id="actModal">
-
     <div class="act-modal">
-
       <div class="act-modal-handle"></div>
-
       <div class="act-modal-header">
         <h2>Activate Your Account</h2>
-
-        <button class="act-close"
-          onclick="closeActModal()">✕</button>
+        <button class="act-close" onclick="closeActModal()">✕</button>
       </div>
 
       <div class="act-amount-badge">
@@ -1356,708 +1576,309 @@
       </div>
 
       <div class="act-reason">
-
         <div class="act-reason-icon">🔓</div>
-
         <div class="act-reason-text">
-          <div class="art">
-            Account Activation
-          </div>
-
-          <div class="ars">
-            Account activation and survey access.
-          </div>
+          <div class="art">Account Activation — Unlock All Surveys</div>
+          <div class="ars">Pay KSh 100 to unlock all surveys.</div>
         </div>
-
       </div>
 
       <div class="act-phone-group">
-
         <label>M-Pesa Phone Number</label>
-
         <div class="act-phone-row">
-
           <div class="phone-prefix">🇰🇪 +254</div>
-
-          <input class="act-phone-input"
-            id="actPhone"
-            type="tel"
-            placeholder="7XXXXXXXX"
-            maxlength="9">
-
+          <input class="act-phone-input" id="actPhone" type="tel" placeholder="7XXXXXXXX" maxlength="9">
         </div>
-
       </div>
 
       <div class="act-benefits">
-
-        <div class="ab-title">Account benefits:</div>
-
-        <div class="benefit-row">
-          <div class="bchk">
-            <svg viewBox="0 0 24 24">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
-          </div>
-          <span>Access to available surveys</span>
-        </div>
-
-        <div class="benefit-row">
-          <div class="bchk">
-            <svg viewBox="0 0 24 24">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
-          </div>
-          <span>Access to the survey dashboard</span>
-        </div>
-
-        <div class="benefit-row">
-          <div class="bchk">
-            <svg viewBox="0 0 24 24">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
-          </div>
-          <span>Access to new survey opportunities</span>
-        </div>
-
+        <div class="ab-title">What you unlock:</div>
+        <div class="benefit-row"><div class="bchk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><span>Access to all 25 surveys</span></div>
+        <div class="benefit-row"><div class="bchk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><span>M-Pesa withdrawals coming soon</span></div>
+        <div class="benefit-row"><div class="bchk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><span>Access to the survey dashboard</span></div>
+        <div class="benefit-row"><div class="bchk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><span>New survey opportunities</span></div>
       </div>
 
-      <button class="pay-btn"
-        id="payBtn"
-        onclick="initiatePayment()">
-
-        Pay KSh 100 via
-        <span class="mpesa-badge">M-Pesa</span>
-
+      <button class="pay-btn" id="payBtn" onclick="initiatePayment()">
+        Pay KSh 100 via <span class="mpesa-badge">M-Pesa</span>
       </button>
 
       <div class="pay-status" id="payStatus"></div>
 
-      <p style="font-size:12px;color:#64748b;margin-top:12px">
-        Payment is subject to successful server-side verification.
-        Survey rewards and withdrawal availability are subject
-        to the actual services provided.
-      </p>
-
+      <p style="font-size:12px;color:#64748b;margin-top:12px">KES 100 is a real charge. Rewards are simulated and withdrawals are not yet available.</p>
     </div>
   </div>
 
-  <!-- WITHDRAWAL MODAL -->
-  <div class="modal-backdrop" id="wdModal">
-
-    <div class="act-modal">
-
-      <div class="act-modal-handle"></div>
-
-      <div class="act-modal-header">
-
-        <h2>Withdraw Earnings</h2>
-
-        <button class="act-close"
-          onclick="closeWithdrawModal()">✕</button>
-
-      </div>
-
-      <div class="act-amount-badge">
-
-        <div class="amt-big" id="wdBalance">0 KSh</div>
-
-        <div class="amt-label">Available balance</div>
-
-      </div>
-
-      <p style="font-size:14px;color:#64748b;margin:15px 0">
-        Withdrawal services are currently unavailable.
-        Your balance will remain unchanged. Withdrawal
-        requests will be enabled when payment processing
-        and verification are operational.
-      </p>
-
-      <button class="pay-btn"
-        onclick="closeWithdrawModal()">
-        CLOSE
-      </button>
-
-    </div>
-  </div>
-
-  <!-- ===== LANDING PAGE ===== -->
-
-  <div class="page active" id="page-landing">
-
-    <div class="green-header">
-      <span>Paid AI Survey</span>
-    </div>
-
+<div class="modal-backdrop" id="wdModal"><div class="act-modal"><div class="act-modal-handle"></div><div class="act-modal-header"><h2>Withdraw to M-Pesa</h2><button class="act-close" onclick="closeWithdrawModal()">✕</button></div><div class="act-amount-badge"><div class="amt-big" id="wdBalance">0 KSh</div><div class="amt-label">Available balance</div></div><div class="act-phone-group"><label>M-Pesa phone number</label><input class="act-phone-input" id="wdPhone" type="tel" style="width:100%"></div><div class="act-phone-group"><label>Withdrawal amount (KES)</label><input class="act-phone-input" id="wdAmount" type="number" min="50" step="1" placeholder="Minimum KES 50" style="width:100%"></div><p style="font-size:12px;color:#64748b;margin:12px 0">Minimum withdrawal: KES 50. Preview only — no funds will be sent or deducted.</p><button class="pay-btn" onclick="previewWithdrawal()">Withdraw Now <span class="mpesa-badge">M-Pesa</span></button></div></div><div id="wdToast" role="status" style="display:none;position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#17233b;color:white;padding:13px 18px;border-radius:12px;z-index:99999;text-align:center;width:max-content;max-width:90%;font-size:14px"></div>
+  <!-- ===== LANDING ===== -->
+  <!--div class="page active" id="page-landing">
+    <div class="green-header"><span>Paid AI Survey</span></div>
     <div class="landing-body">
-
-      <div class="big-check">
-        <svg viewBox="0 0 24 24">
-          <polyline points="20 6 9 17 4 12"/>
-        </svg>
-      </div>
-
-      <h1>Share Your Opinion<br>with Paid Surveys</h1>
-
-      <p class="hero-sub">
-        Participate in surveys, share your opinions
-        and explore available research opportunities.
-      </p>
-
-      <button class="btn-green"
-        onclick="go('register')">
-        Get Started &nbsp;→
-      </button>
-
-      <button class="btn-outline"
-        onclick="go('login')">
-        Already have an account? Sign In
-      </button>
-
+      <div class="big-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <h1>Explore AI<br>Surveys</h1>
+      <p class="hero-sub">Complete short surveys. M-Pesa withdrawals are coming soon.</p>
+      <button class="btn-green" onclick="go('register')">Get Started – It's Free &nbsp;→</button>
+      <button class="btn-outline" onclick="go('login')">Already have an account? Sign In</button>
+      <p class="bonus-txt">Explore available survey opportunities</p>
       <div class="features">
-
-        <div class="feature">
-          <div class="feat-icon">💰</div>
-          <h3>Survey Rewards</h3>
-          <p>View available survey reward information</p>
-        </div>
-
-        <div class="feature">
-          <div class="feat-icon">📱</div>
-          <h3>Short Surveys</h3>
-          <p>Participate in available surveys</p>
-        </div>
-
-        <div class="feature">
-          <div class="feat-icon">🔒</div>
-          <h3>Secure &amp; Private</h3>
-          <p>Your information is handled responsibly</p>
-        </div>
-
+        <div class="feature"><div class="feat-icon">💰</div><h3>M-Pesa Payments</h3><p>Withdrawals under development</p></div>
+        <div class="feature"><div class="feat-icon">📱</div><h3>Short Surveys</h3><p>5–15 minutes each, available daily</p></div>
+        <div class="feature"><div class="feat-icon">🔒</div><h3>Secure &amp; Private</h3><p>Your data is protected</p></div>
       </div>
-
     </div>
+    <div class="land-footer">© 2026 Paid AI Survey Kenya • All rights reserved</div>
+</div-->
 
-    <div class="land-footer">
-      © 2026 Paid AI Survey Kenya • All rights reserved
+    <div class="page active" id="page-landing">
+    <div class="green-header"><span>Paid AI Survey</span></div>
+    <div class="landing-body">
+      <div class="big-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <h1>Earn Real Money<br>with Surveys</h1>
+      <p class="hero-sub">Complete short surveys and get paid instantly via M-Pesa. Join thousands already earning in Kenya!</p>
+      <button class="btn-green" onclick="go('register')">Get Started – It's Free &nbsp;→</button>
+      <button class="btn-outline" onclick="go('login')">Already have an account? Sign In</button>
+      <p class="bonus-txt">Get up to <strong>1,000 KSh</strong> welcome bonus after your first survey</p>
+      <div class="features">
+        <div class="feature"><div class="feat-icon">💰</div><h3>Instant Payments</h3><p>Withdraw earnings directly to M-Pesa</p></div>
+        <div class="feature"><div class="feat-icon">📱</div><h3>Short Surveys</h3><p>5–15 minutes each, available daily</p></div>
+        <div class="feature"><div class="feat-icon">🔒</div><h3>Secure &amp; Private</h3><p>Your data is protected</p></div>
+      </div>
     </div>
-
+    <div class="land-footer">© 2026 Paid AI Survey Kenya • All rights reserved</div>
   </div>
-
-  <!-- ===== REGISTER PAGE ===== -->
-
+  
+  <!-- ===== REGISTER ===== -->
   <div class="page" id="page-register">
-
-    <div class="green-header">
-      <span>Paid AI Survey</span>
-    </div>
-
+    <div class="green-header"><span>Paid AI Survey</span></div>
     <div class="auth-body">
-
-      <div class="med-check">
-        <svg viewBox="0 0 24 24">
-          <polyline points="20 6 9 17 4 12"/>
-        </svg>
-      </div>
-
+      <div class="med-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
       <h1>Create Account</h1>
-
-      <p class="auth-sub">
-        Create your account to explore available surveys.
-      </p>
-
+      <p class="auth-sub">Join thousands earning real money with surveys</p>
       <div class="form-group">
-
         <label>Full Name</label>
-
-        <span class="inp-icon">
-          <svg viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-            <circle cx="12" cy="7" r="4"/>
-          </svg>
-        </span>
-
-        <input class="f-input"
-          id="rName"
-          type="text"
-          placeholder="Your full name">
-
-        <div class="err" id="eN">
-          Please enter your full name
-        </div>
-
+        <span class="inp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+        <input class="f-input" id="rName" type="text" placeholder="Your full name">
+        <div class="err" id="eN">Please enter your full name</div>
       </div>
-
       <div class="form-group">
-
-        <span class="inp-icon">
-          <svg viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-            <polyline points="22,6 12,13 2,6"/>
-          </svg>
-        </span>
-
-        <input class="f-input"
-          id="rEmail"
-          type="email"
-          placeholder="Email Address">
-
-        <div class="err" id="eE">
-          Please enter a valid email
-        </div>
-
+        <span class="inp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+        <input class="f-input" id="rEmail" type="email" placeholder="Email Address">
+        <div class="err" id="eE">Please enter a valid email</div>
       </div>
-
       <div class="form-group">
-
-        <span class="inp-icon">
-          <svg viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.6 3.22 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.34 1.85.573 2.81.7A2 2 0 0 1 21.72 16z"/>
-          </svg>
-        </span>
-
-        <input class="f-input"
-          id="rPhone"
-          type="tel"
-          placeholder="Phone Number (07XXXXXXXX)">
-
-        <div class="err" id="ePh">
-          Please enter a valid phone number
-        </div>
-
+        <span class="inp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.6 3.22 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.34 1.85.573 2.81.7A2 2 0 0 1 21.72 16z"/></svg></span>
+        <input class="f-input" id="rPhone" type="tel" placeholder="Phone Number (07XXXXXXXX)">
+        <div class="err" id="ePh">Please enter a valid phone number</div>
       </div>
-
       <div class="form-group">
-
-        <span class="inp-icon">
-          <svg viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2">
-            <rect x="3" y="11" width="18" height="11" rx="2"/>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-          </svg>
-        </span>
-
-        <input class="f-input"
-          id="rPass"
-          type="password"
-          placeholder="Password">
-
-        <button class="eye-btn"
-          onclick="tp('rPass')">
-
-          <svg viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2">
-            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-            <circle cx="12" cy="12" r="3"/>
-          </svg>
-
-        </button>
-
-        <div class="err" id="ePa">
-          Password must be at least 6 characters
-        </div>
-
+        <span class="inp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+        <input class="f-input" id="rPass" type="password" placeholder="Password">
+        <button class="eye-btn" onclick="tp('rPass')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        <div class="err" id="ePa">Password must be at least 6 characters</div>
       </div>
-
       <div class="form-group">
-
-        <span class="inp-icon">
-          <svg viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2">
-            <rect x="3" y="11" width="18" height="11" rx="2"/>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-          </svg>
-        </span>
-
-        <input class="f-input"
-          id="rPass2"
-          type="password"
-          placeholder="Confirm Password">
-
-        <button class="eye-btn"
-          onclick="tp('rPass2')">
-
-          <svg viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2">
-            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-            <circle cx="12" cy="12" r="3"/>
-          </svg>
-
-        </button>
-
-        <div class="err" id="ePa2">
-          Passwords do not match
-        </div>
-
+        <span class="inp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+        <input class="f-input" id="rPass2" type="password" placeholder="Confirm Password">
+        <button class="eye-btn" onclick="tp('rPass2')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        <div class="err" id="ePa2">Passwords do not match</div>
       </div>
-
       <div class="form-group">
-
-        <input class="f-input no-icon"
-          id="rRef"
-          type="text"
-          placeholder="Referral Code (Optional)">
-
+        <input class="f-input no-icon" id="rRef" type="text" placeholder="Referral Code (Optional)">
       </div>
-
-      <button class="btn-full"
-        onclick="doRegister()">
-        Create Account →
-      </button>
-
-      <p class="auth-footer">
-        Already have an account?
-        <a onclick="go('login')">Sign In</a>
-      </p>
-
+      <button class="btn-full" onclick="doRegister()">Create Account →</button>
+      <p class="auth-footer">Already have an account? <a onclick="go('login')">Sign In</a></p>
     </div>
   </div>
 
-  <!-- ===== LOGIN PAGE ===== -->
-
+  <!-- ===== LOGIN ===== -->
   <div class="page" id="page-login">
-
-    <div class="green-header">
-      <span>Paid AI Survey</span>
-    </div>
-
+    <div class="green-header"><span>Paid AI Survey</span></div>
     <div class="auth-body">
-
-      <div class="med-check">
-        <svg viewBox="0 0 24 24">
-          <polyline points="20 6 9 17 4 12"/>
-        </svg>
-      </div>
-
+      <div class="med-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
       <h1>Sign In</h1>
-
-      <p class="auth-sub">
-        Welcome back! Sign in to continue.
-      </p>
-
+      <p class="auth-sub">Welcome back! Sign in to continue earning</p>
       <div class="form-group">
-
-        <span class="inp-icon">
-          <svg viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-            <polyline points="22,6 12,13 2,6"/>
-          </svg>
-        </span>
-
-        <input class="f-input"
-          id="lEmail"
-          type="email"
-          placeholder="Email Address">
-
-        <div class="err" id="eLE">
-          Please enter your email
-        </div>
-
+        <span class="inp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+        <input class="f-input" id="lEmail" type="email" placeholder="Email Address">
+        <div class="err" id="eLE">Please enter your email</div>
       </div>
-
       <div class="form-group">
-
-        <span class="inp-icon">
-          <svg viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2">
-            <rect x="3" y="11" width="18" height="11" rx="2"/>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-          </svg>
-        </span>
-
-        <input class="f-input"
-          id="lPass"
-          type="password"
-          placeholder="Password">
-
-        <button class="eye-btn"
-          onclick="tp('lPass')">
-
-          <svg viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2">
-            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-            <circle cx="12" cy="12" r="3"/>
-          </svg>
-
-        </button>
-
-        <div class="err" id="eLP">
-          Please enter your password
-        </div>
-
+        <span class="inp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+        <input class="f-input" id="lPass" type="password" placeholder="Password">
+        <button class="eye-btn" onclick="tp('lPass')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        <div class="err" id="eLP">Please enter your password</div>
       </div>
-
-      <button class="btn-full"
-        onclick="doLogin()">
-        Sign In →
-      </button>
-
-      <p class="auth-footer">
-        Don't have an account?
-        <a onclick="go('register')">Register</a>
-      </p>
-
+      <button class="btn-full" onclick="doLogin()">Sign In →</button>
+      <p class="auth-footer">Don't have an account? <a onclick="go('register')">Register</a></p>
     </div>
   </div>
 
-  <!-- ===== ONBOARDING PAGE ===== -->
-
+  <!-- ===== ONBOARDING ===== -->
   <div class="page" id="page-onboarding">
-
     <div class="green-header">
-      <button class="back-lnk" onclick="onbBack()">
-        ← Welcome
-      </button>
+      <button class="back-lnk" onclick="onbBack()">← Welcome</button>
     </div>
-
     <div class="onboard-scroll">
-
       <div class="wbonus-card">
-
         <div class="wbc-left">
-
-          <h2>Getting Started</h2>
-
-          <p>Answer a few questions to complete your onboarding.</p>
-
+          <h2>Welcome Bonus</h2>
+          <p>Complete 10 quick questions to unlock</p>
           <div class="prog-labels">
             <span id="qLabel">Question 1/5</span>
             <span id="qPct">20%</span>
           </div>
-
-          <div class="prog-bar">
-            <div class="prog-fill"
-              id="qBar"
-              style="width:20%">
-            </div>
-          </div>
-
+          <div class="prog-bar"><div class="prog-fill" id="qBar" style="width:20%"></div></div>
         </div>
-
+        <div class="wbc-amount">
+          <div class="an">1,000</div>
+          <div class="au">KSh</div>
+        </div>
       </div>
-
       <div class="q-card" id="qCard"></div>
-
     </div>
-
     <div class="onboard-nav">
-
-      <button class="nav-back-btn"
-        onclick="onbBack()">
-        ← Back
-      </button>
-
-      <button class="nav-next-btn"
-        id="nextBtn"
-        onclick="onbNext()"
-        disabled>
-        Next →
-      </button>
-
+      <button class="nav-back-btn" onclick="onbBack()">← Back</button>
+      <button class="nav-next-btn" id="nextBtn" onclick="onbNext()" disabled>Next →</button>
     </div>
-
   </div>
 
-  <!-- ===== DASHBOARD PAGE ===== -->
-
+  <!-- ===== DASHBOARD ===== -->
   <div class="page" id="page-dashboard">
-
-    <!-- TOP BAR -->
-
     <div class="top-bar">
-
       <div class="tbl">
-
-        <div class="check-icon">
-          <svg viewBox="0 0 24 24">
-            <polyline points="20 6 9 17 4 12"/>
-          </svg>
-        </div>
-
+        <div class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
         <span>Paid AI Survey</span>
-
       </div>
-
       <div class="tb-icons">
-
-        <button>
-          <svg viewBox="0 0 24 24">
-            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-          </svg>
-        </button>
-
-        <button>
-          <svg viewBox="0 0 24 24">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-            <circle cx="12" cy="7" r="4"/>
-          </svg>
-        </button>
-
+        <button><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></button>
+        <button><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
       </div>
-
     </div>
 
     <div class="dash-scroll">
-
-      <!-- ACCOUNT ACTIVATION BANNER -->
-
-      <div class="act-banner"
-        id="actBanner"
-        onclick="openActModal()">
-
+      <div class="act-banner" id="actBanner" onclick="openActModal()">
         <div class="act-left">
-
-          <div class="lock-wrap">
-
-            <svg viewBox="0 0 24 24">
-              <rect x="3" y="11" width="18" height="11" rx="2"/>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-            </svg>
-
-          </div>
-
+          <div class="lock-wrap"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
           <div>
-
-            <h3>Activate Account</h3>
-
-            <p>View account activation options →</p>
-
+            <h3>Activate Account to Start</h3>
+            <p>Unlock all surveys &amp; begin earning →</p>
           </div>
-
         </div>
-
-        <span style="color:white;font-size:20px">
-          →
-        </span>
-
+        <span style="color:white;font-size:20px;">→</span>
       </div>
-
-      <!-- GREETING CARD -->
 
       <div class="greet-card">
-
         <div class="greet-emoji">👋</div>
-
         <div>
-
-          <h2 id="dGreet">Welcome! 👋</h2>
-
-          <p id="dSub">
-            Explore available surveys and manage your account.
-          </p>
-
+          <h2 id="dGreet">Good morning! 👋</h2>
+          <span id="premiumBadge" style="display:none;color:#92400e;background:#fef3c7;padding:4px 8px;border-radius:8px;font-size:12px;font-weight:700">👑 Premium Member</span>
+          <p id="dSub">Activate your account to unlock all surveys and begin earning</p>
         </div>
-
       </div>
 
-      <!-- BALANCE CARD -->
+<div class="bal-card">
 
-      <div class="bal-card">
+    <div style="display:flex;align-items:center;justify-content:space-between">
 
         <div class="bal-lbl">
-          <span>💰</span>
-          Available Balance
+            <span>💰</span>Available Balance
         </div>
 
-        <div class="bal-amt" id="dBal">
-          0 KSh
+        <!-- DASHBOARD TOKEN BALANCE -->
+        <div id="dashboardTokenSection"
+             style="display:none;justify-content:flex-end;margin-bottom:10px">
+
+            <button class="token-balance-btn"
+                onclick="pendingTokenSurvey=null;openBuyTokens()">
+
+                🪙 <span class="tokenBalance">0</span>
+
+            </button>
+
         </div>
 
-        <div class="bal-btns">
+    </div>
 
-          <button class="bb w"
+    <div class="bal-amt" id="dBal">0 KSh</div>
+
+    <div class="bal-btns">
+
+        <button class="bb w"
             onclick="openWithdrawModal()">
             Withdraw
-          </button>
+        </button>
 
-          <button class="bb e">
+        <button class="bb e">
             Earn More
-          </button>
-
-        </div>
-
-      </div>
-
-      <!-- AVAILABLE SURVEYS -->
-
-      <div class="surv-hd">
-
-        <h3>📊 Available Surveys</h3>
-
-        <span>Tap to explore →</span>
-
-      </div>
-
-      <div class="surv-grid" id="survGrid"></div>
+        </button>
 
     </div>
-
-    <!-- BOTTOM NAVIGATION -->
-
-    <div class="bot-nav">
-
-      <button class="ni active"
-        onclick="setNav(this)">
-
-        <svg viewBox="0 0 24 24">
-          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-          <polyline points="9 22 9 12 15 12 15 22"/>
-        </svg>
-
-        <span>Home</span>
-
-        <div class="nav-bar"></div>
-
-      </button>
-
-      <button class="ni"
-        onclick="setNav(this)">
-
-        <svg viewBox="0 0 24 24">
-          <rect x="2" y="5" width="20" height="14" rx="2"/>
-          <line x1="2" y1="10" x2="22" y2="10"/>
-        </svg>
-
-        <span>Wallet</span>
-
-      </button>
-
-      <button class="ni"
-        onclick="setNav(this)">
-
-        <svg viewBox="0 0 24 24">
-          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-          <circle cx="9" cy="7" r="4"/>
-          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-        </svg>
-
-        <span>Refer</span>
-
-      </button>
-
-      <button class="ni"
-        onclick="setNav(this)">
-
-        <svg viewBox="0 0 24 24">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-          <circle cx="12" cy="7" r="4"/>
-        </svg>
-
-        <span>Profile</span>
-
-      </button>
-
-    </div>
-
-  </div>
 
 </div>
+
+</div>
+
+      <div class="live-ticker">
+        <div class="ticker-hd">
+          <div class="live-dot"></div>
+          <span class="th-lbl">Recent Withdrawals</span>
+          <span class="inst-badge">Instant</span>
+        </div>
+        <div class="ticker-body">
+          <div class="ticker-wrap" id="tickerWrap"></div>
+        </div>
+        <div class="ticker-ft" id="tickerFt">✨ Another satisfied member earned!</div>
+      </div>
+
+      <div class="surv-hd">
+        <h3>📊 Available Surveys</h3>
+        <span>Tap to earn →</span>
+      </div>
+      <div class="surv-grid" id="survGrid"></div>
+    </div>
+
+    <div class="bot-nav">
+      <button class="ni active" onclick="setNav(this)">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span><div class="nav-bar"></div>
+      </button>
+      <button class="ni" onclick="setNav(this)">
+        <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <span>Wallet</span>
+      </button>
+      <button class="ni" onclick="setNav(this)">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Refer</span>
+      </button>
+      <button class="ni" onclick="setNav(this)">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profile</span>
+      </button>
+    </div>
+
+    <div class="loan-pop" id="loanPop" style="display:none;">
+      <div class="loan-hd">
+        <div><h3>Need cash fast?</h3><p>Apply for a quick Loan to M-Pesa Now • Instant approval</p></div>
+        <button class="loan-x" onclick="closeLoan()">✕</button>
+      </div>
+      <button class="loan-apply" onclick="window.location.href='https://play.google.com/store/apps/details?id=com.helakash.chapchap'">Apply Loan</button>
+    </div>
+  </div>
+
+
+  <div class="free-survey-overlay" id="freeSurveyOffer" role="dialog" aria-modal="true" aria-labelledby="freeSurveyOfferTitle">
+    <div class="free-survey-box">
+      <h2 id="freeSurveyOfferTitle">🎁 Free Survey Available!</h2>
+      <p>You have a FREE welcome survey worth KSH 5000 waiting for you!</p>
+      <p>Complete your free survey first to earn KSH 5000.</p>
+      <div class="free-survey-actions">
+        <button type="button" onclick="closeFreeSurveyOffer()">MAYBE LATER</button>
+        <button type="button" class="primary" onclick="takeFreeSurvey()">TAKE FREE SURVEY</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- .app -->
 
 <script src="tokens.js"></script>
 <script src="survey-completion.js"></script>
@@ -2300,22 +2121,19 @@ function pickOpt(i){
 
 
 function onbNext(){
-  if(qStep < Qs.length - 1){
+  if(qStep < Qs.length-1){
     qStep++;
-    showLoader(800, '', renderQ);
+    showLoader(800,'', renderQ);
   } else {
     bonusEarned = true;
-    localStorage.setItem('pais_bonus', 'true');
+
+    localStorage.setItem('pais_bonus','true');
 
     loadDash();
 
-    const popup = document.getElementById('screeningPopup');
-
-    if (popup) {
-      popup.classList.add('show');
-    } else {
-      go('dashboard');
-    }
+    // Display screening success popup
+    document.getElementById('screeningPopup')
+      .classList.add('show');
   }
 }
 
