@@ -1622,23 +1622,45 @@
         </div>
       </div>
 
-      <div class="bal-card">
-        <div class="bal-lbl"><span>💰</span>Available Balance</div>
-        <div class="bal-amt" id="dBal">0 KSh</div>
-        <div class="bal-btns">
-          <button class="bb w" onclick="openWithdrawModal()">Withdraw</button>
-          <button class="bb e">Earn More</button>
+<div class="bal-card">
+
+    <div style="display:flex;align-items:center;justify-content:space-between">
+
+        <div class="bal-lbl">
+            <span>💰</span>Available Balance
         </div>
-      </div>
 
-      <div style="display:flex;justify-content:flex-end;margin-bottom:10px">
+        <!-- DASHBOARD TOKEN BALANCE -->
+        <div id="dashboardTokenSection"
+             style="display:none;justify-content:flex-end;margin-bottom:10px">
 
-    <button class="token-balance-btn"
-        onclick="pendingTokenSurvey=null;openBuyTokens()">
+            <button class="token-balance-btn"
+                onclick="pendingTokenSurvey=null;openBuyTokens()">
 
-        🪙 <span class="tokenBalance">0</span>
+                🪙 <span class="tokenBalance">0</span>
 
-    </button>
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="bal-amt" id="dBal">0 KSh</div>
+
+    <div class="bal-btns">
+
+        <button class="bb w"
+            onclick="openWithdrawModal()">
+            Withdraw
+        </button>
+
+        <button class="bb e">
+            Earn More
+        </button>
+
+    </div>
+
+</div>
 
 </div>
 
@@ -2024,62 +2046,108 @@ document.getElementById('dBal').textContent =
 /* ═══════════════════════════════════════════════
    SURVEYS BUILD
 ═══════════════════════════════════════════════ */
-function buildSurveys(){
-  const g = document.getElementById('survGrid');
-  const completed = new Set(completedSurveys());
-  g.innerHTML = SV.map(s=>`
-    <div class="surv-card${activated?' unlocked':''}" onclick="handleSurveyClick('${s.url}', ${activated})">
-      <div class="surv-banner" style="background:${s.bg}">
-        <div class="sb-em" style="background:rgba(255,255,255,0.5)">${s.e}</div>
-        <div class="sb-in">
-          <div class="sbt">${s.t}</div>
-          <div class="sbs">${s.s}</div>
+function buildSurveys() {
+
+    const g = document.getElementById('survGrid');
+    const completed = new Set(completedSurveys());
+
+    g.innerHTML = SV.map(s => `
+        <div class="surv-card${activated ? ' unlocked' : ''}"
+             onclick="handleSurveyClick('${s.url}', ${activated})">
+
+            <div class="surv-banner" style="background:${s.bg}">
+
+                <div class="sb-em"
+                     style="background:rgba(255,255,255,0.5)">
+                    ${s.e}
+                </div>
+
+                <div class="sb-in">
+                    <div class="sbt">${s.t}</div>
+                    <div class="sbs">${s.s}</div>
+                </div>
+
+                <div class="sb-rw">
+                    <div class="sra">${s.r}</div>
+                    <span class="srt">⏱ ${s.d}</span>
+                </div>
+
+            </div>
+
+            ${completed.has(s.url)
+
+                ? `<div class="surv-action" style="display:flex">
+
+                    <span style="color:#16a34a;font-weight:700">
+                        ✓ Completed
+                    </span>
+
+                    <button class="start-btn"
+                        style="background:#dcfce7;color:#15803d"
+                        disabled>
+                        Completed
+                    </button>
+
+                  </div>`
+
+                : activated
+
+                    ? `<div class="surv-action">
+
+                        <span style="color:#b45309;font-weight:700">
+                            ${isFreeWelcomeSurvey(s.url)
+                                ? '🎁 Free Survey'
+                                : isTokenSurveyUnlocked(s.url)
+                                    ? '✓ Unlocked'
+                                    : '🪙 ' +
+                                      getSurveyTokenCost(s.url)
+                                      .toLocaleString('en-KE') +
+                                      ' Tokens'
+                            }
+                        </span>
+
+                        <button class="start-btn"
+                            onclick="event.stopPropagation();startSurvey('${s.url}')">
+                            Start Survey
+                        </button>
+
+                      </div>`
+
+                    : `<div class="surv-lock">
+
+                        <div class="sl-ico">
+
+                            <svg viewBox="0 0 24 24" fill="none">
+
+                                <rect x="3" y="11"
+                                    width="18" height="11"
+                                    rx="2" fill="#f59e0b"/>
+
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"
+                                    stroke="#d97706"
+                                    stroke-width="2.5"/>
+
+                            </svg>
+
+                        </div>
+
+                        <div>
+
+                            <div class="sl-t">
+                                Activate Account Required
+                            </div>
+
+                            <div class="sl-s">
+                                Tap to activate your account and start doing tasks.
+                            </div>
+
+                        </div>
+
+                      </div>`
+            }
+
         </div>
-        <div class="sb-rw">
-          <div class="sra">${s.r}</div>
-          <span class="srt">⏱ ${s.d}</span>
-        </div>
-      </div>
-      ${completed.has(s.url)
-    ? `<div class="surv-action" style="display:flex">
-         <span style="color:#16a34a;font-weight:700">
-           ✓ Completed
-         </span>
-         <button class="start-btn"
-           style="background:#dcfce7;color:#15803d"
-           disabled>
-           Completed
-         </button>
-       </div>`
-    : activated
-        ? `<div class="surv-action">
-<div id="dashboardTokenSection"
-     style="display:none;justify-content:flex-end;margin-bottom:10px">
-
-    <button class="token-balance-btn"
-        onclick="pendingTokenSurvey=null;openBuyTokens()">
-
-        🪙 <span class="tokenBalance">0</span>
-
-    </button>
-
-</div>
-             <button class="start-btn" onclick="event.stopPropagation();startSurvey('${s.url}')">Start Survey</button>
-           </div>`
-        : `<div class="surv-lock">
-             <div class="sl-ico">
-               <svg viewBox="0 0 24 24" fill="none">
-                 <rect x="3" y="11" width="18" height="11" rx="2" fill="#f59e0b"/>
-                 <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="#d97706" stroke-width="2.5"/>
-               </svg>
-             </div>
-             <div>
-               <div class="sl-t">Activate Account Required</div>
-               <div class="sl-s">Tap to activate and unlock all surveys.</div>
-             </div>
-           </div>`
-      }
-    </div>`).join('');
+    `).join('');
 }
 
 function handleSurveyClick(url, isActivated){
