@@ -283,3 +283,23 @@ function adjustSurveyRewards() {
         survey.tokens = Math.ceil(newReward / 10);
     });
 }
+
+function updateTokenVisibility() {
+
+    const section = document.getElementById(
+        'dashboardTokenSection'
+    );
+
+    if (section) {
+        section.style.display =
+            activated ? 'flex' : 'none';
+    }
+
+    if (!activated) {
+        closeTokensRequired();
+        closeBuyTokens();
+        return;
+    }
+
+    updateTokenBalance();
+}
